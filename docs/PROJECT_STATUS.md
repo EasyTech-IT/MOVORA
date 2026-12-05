@@ -50,8 +50,10 @@ MVP-Grenze, externer Abhängigkeiten und widersprüchlicher Betriebsnachweise ir
   (`lib/supabase/proxy.ts`, jetzt öffentlich mit eigener Signaturprüfung), und Test-Locator
   waren noch englisch. Der Hauptserver erhält ohne Testprojekt einen lokalen Platzhalter
   (`127.0.0.1:54399`), damit die Auth-Oberfläche rendert. Lint und `tsc` bestehen erneut.
-  Weiterhin offen: Root-`next build` (EPERM-Sandbox, nicht erneut versucht), `static:e2e`,
-  GitHub-Actions-Lauf.
+  Weiterhin offen: GitHub-Actions-Lauf. Nachtrag: `npm run build` (Next.js) lief einmal
+  erfolgreich durch (Exit 0, 24 Seiten generiert, kein EPERM); `npm run static:e2e` besteht mit
+  53/53 Tests. Der Workflow führt jetzt zusätzlich `static:e2e` aus und setzt `NO_PROXY`; er ist
+  weiterhin nicht auf GitHub verifiziert.
 - Der Stripe-Webhook gibt ohne Konfiguration oder vor Implementierung keine Erfolg-Antwort mehr
   zurück. Signaturvalidierung, Event-Verarbeitung, Idempotenz, Schema und Testmodus bleiben offen.
 - Ein GitHub-Actions-CI-Workflow wurde für PRs, `main`, `feature/**` und manuelle Läufe ergänzt.
