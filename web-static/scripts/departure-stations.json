@@ -1,0 +1,7 @@
+{
+  "_hinweis": "evaId ist die IBNR (z. B. 900100003), nicht die DHID. Betreibername wie von der API geliefert, Wert ist der Unternehmens-Slug in MOVORA.",
+  "operators": { "Berliner Verkehrsbetriebe": "bvg" },
+  "stations": [
+    { "name": "S+U Alexanderplatz", "evaId": "900100003" }
+  ]
+}

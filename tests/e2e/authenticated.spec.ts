@@ -5,15 +5,20 @@ import { expect, test } from "@playwright/test";
 // der Test übersprungen.
 const email = process.env.E2E_USER_EMAIL;
 const password = process.env.E2E_USER_PASSWORD;
+const supabaseUrl = process.env.E2E_SUPABASE_URL;
+const supabasePublishableKey = process.env.E2E_SUPABASE_PUBLISHABLE_KEY;
 
 test.describe("Gültige Session", () => {
-  test.skip(!email || !password, "E2E_USER_EMAIL / E2E_USER_PASSWORD nicht gesetzt");
+  test.skip(
+    !email || !password || !supabaseUrl || !supabasePublishableKey,
+    "Dediziertes E2E-Supabase-Projekt und Testkonto nicht vollständig konfiguriert",
+  );
 
   test("angemeldeter Benutzer erreicht /protected", async ({ page }) => {
     await page.goto("/auth/login");
-    await page.getByLabel("Email").fill(email!);
-    await page.getByLabel("Password").fill(password!);
-    await page.getByRole("button", { name: "Login" }).click();
+    await page.getByLabel("E-Mail").fill(email!);
+    await page.getByLabel("Passwort").fill(password!);
+    await page.getByRole("button", { name: "Anmelden" }).click();
 
     await page.waitForURL((url) => !url.pathname.startsWith("/auth/login"));
     await page.goto("/protected");

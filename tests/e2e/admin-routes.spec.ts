@@ -8,7 +8,7 @@ test.describe("Admin-Bereich ohne Anmeldung", () => {
     await page.goto("/admin");
 
     await expect(page).toHaveURL(/\/auth\/login$/);
-    await expect(page.getByLabel("Email")).toBeVisible();
+    await expect(page.getByLabel("E-Mail")).toBeVisible();
   });
 
   test("/admin/audit zeigt keinen Protokollinhalt", async ({ page }) => {

@@ -14,7 +14,9 @@ export async function updateSession(request: NextRequest) {
     pathname === "/entdecken" ||
     pathname.startsWith("/anbieter/") ||
     pathname.startsWith("/login") ||
-    pathname.startsWith("/auth");
+    pathname.startsWith("/auth") ||
+    // Stripe ruft ohne Session auf; der Handler prüft die Signatur selbst.
+    pathname === "/api/stripe/webhook";
 
   // Fail closed: without a valid Supabase configuration no session can be
   // verified, so protected paths must not be served.

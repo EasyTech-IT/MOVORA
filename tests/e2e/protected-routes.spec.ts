@@ -7,6 +7,6 @@ test.describe("Geschützte Bereiche", () => {
     await page.goto("/protected");
 
     await expect(page).toHaveURL(/\/auth\/login$/);
-    await expect(page.getByLabel("Email")).toBeVisible();
+    await expect(page.getByLabel("E-Mail")).toBeVisible();
   });
 });

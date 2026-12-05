@@ -1,10 +1,24 @@
 import { defineConfig, devices } from "@playwright/test";
 
-// Ein externer Server (PLAYWRIGHT_BASE_URL) wird nicht gestartet. In diesem
-// Fall laufen nur die Tests mit Supabase-Konfiguration.
+// Externe Ziele müssen explizit freigegeben werden; lokale Playwright-Server
+// verwenden ausschließlich die dedizierten E2E-Supabase-Variablen.
 const externalBaseURL = process.env.PLAYWRIGHT_BASE_URL;
 const baseURL = externalBaseURL ?? "http://localhost:3000";
 const noEnvBaseURL = "http://localhost:3001";
+// Ohne Testprojekt zeigt ein lokaler Platzhalter ohne Dienst die Auth-Oberfläche;
+// Sitzungsprüfungen schlagen dann kontrolliert fehl und leiten zum Login um.
+const e2eSupabaseUrl = process.env.E2E_SUPABASE_URL ?? "http://127.0.0.1:54399";
+const e2eSupabasePublishableKey =
+  process.env.E2E_SUPABASE_PUBLISHABLE_KEY ?? "e2e-placeholder-key";
+
+if (
+  externalBaseURL &&
+  process.env.PLAYWRIGHT_ALLOW_EXTERNAL_TARGET !== "true"
+) {
+  throw new Error(
+    "External Playwright targets require PLAYWRIGHT_ALLOW_EXTERNAL_TARGET=true.",
+  );
+}
 
 // Zweiter Dev-Server ohne Supabase-Variablen. Leere Werte überschreiben die
 // Einträge aus .env.local, damit der Fail-Closed-Pfad geprüft wird. Eigenes
@@ -17,6 +31,11 @@ const noEnvServer = {
   env: {
     NEXT_PUBLIC_SUPABASE_URL: "",
     NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "",
+    SUPABASE_SERVICE_ROLE_KEY: "",
+    STRIPE_SECRET_KEY: "",
+    STRIPE_WEBHOOK_SECRET: "",
+    E2E_USER_EMAIL: "",
+    E2E_USER_PASSWORD: "",
     NEXT_DIST_DIR: ".next-noenv",
   },
 };
@@ -32,6 +51,11 @@ const invalidEnvServer = {
   env: {
     NEXT_PUBLIC_SUPABASE_URL: "not-a-valid-url",
     NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "test-invalid-key",
+    SUPABASE_SERVICE_ROLE_KEY: "",
+    STRIPE_SECRET_KEY: "",
+    STRIPE_WEBHOOK_SECRET: "",
+    E2E_USER_EMAIL: "",
+    E2E_USER_PASSWORD: "",
     NEXT_DIST_DIR: ".next-invalid",
   },
 };
@@ -72,8 +96,17 @@ export default defineConfig({
         {
           command: "npm run dev",
           url: baseURL,
-          reuseExistingServer: !process.env.CI,
+          reuseExistingServer: false,
           timeout: 120_000,
+          env: {
+            NEXT_PUBLIC_SUPABASE_URL: e2eSupabaseUrl,
+            NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: e2eSupabasePublishableKey,
+            SUPABASE_SERVICE_ROLE_KEY: "",
+            STRIPE_SECRET_KEY: "",
+            STRIPE_WEBHOOK_SECRET: "",
+            E2E_USER_EMAIL: "",
+            E2E_USER_PASSWORD: "",
+          },
         },
         noEnvServer,
         invalidEnvServer,

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="de" data-type="software">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f8fc" />
+    <meta name="site-kind" content="software" />
+    <meta name="page-type" content="software" />
+    <link rel="icon" href="data:," />
+    <meta
+      name="description"
+      content="MOVORA macht Mobilitätsqualität transparent und vergleichbar. Finde Anbieter und prüfe die verfügbare Datengrundlage."
+    />
+    <title>MOVORA – Mobilität transparent vergleichen</title>
+  </head>
+  <body data-page="home">
+    <a class="skip-link" href="#main">Zum Inhalt</a>
+    <!-- SECTION 1 START: Header und Menü -->
+    <div data-site-header></div>
+    <!-- SECTION 1 END: Header und Menü -->
+    <main id="main">
+      <!-- SECTION 2 START: Hero -->
+      <section class="hero-section">
+        <div class="container">
+          <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+              <p class="eyebrow">Mobilität, nachvollziehbar bewertet</p>
+              <h1 class="hero-title">Mobilität. <span>Mit Überblick.</span></h1>
+              <p class="hero-copy">
+                Finde Mobilitätsanbieter in Deutschland und sieh, welche Informationen hinter den verfügbaren
+                Angaben stehen. Fehlen belastbare Daten, bleibt die Bewertung offen.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-primary btn-lg" href="#anbieter">Anbieter entdecken</a>
+                <a class="btn btn-outline-primary btn-lg" href="#scoring">Bewertungsprinzip ansehen</a>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="hero-visual">
+                <img src="./images/bahnhof-muenchen.webp" alt="U-Bahn-Züge an einem Münchner Bahnsteig" width="1440" height="960" fetchpriority="high" />
+              </div>
+            </div>
+          </div>
+          <div class="trust-row" aria-label="MOVORA-Grundsätze">
+            <span>Community und Betrieb getrennt</span>
+            <span>Fehlende Daten bleiben neutral</span>
+            <span>Keine erfundenen Scores</span>
+          </div>
+        </div>
+      </section>
+      <!-- SECTION 2 END: Hero -->
+
+      <!-- SECTION 3 START: Mobilität besser verstehen -->
+      <section class="content-section" aria-labelledby="explore-heading">
+        <div class="container">
+          <div class="section-heading">
+            <div><h2 id="explore-heading">Mobilität besser verstehen</h2></div>
+            <p>Entdecke die Bereiche von MOVORA und erfahre, welche Grundlagen hinter einer Bewertung stehen.</p>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-4"><article class="provider-card"><span class="icon-placeholder" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1"/><path d="m9 15-1-1"/><path d="m15 15 1-1"/><path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z"/><path d="m8 19-2 3"/><path d="m16 19 2 3"/></svg></span><h3>Mobilität</h3><p>Bahn, Bus, Taxi und weitere Angebote im Überblick.</p><a class="text-link" href="./mobilitaet/">Mobilitätsarten ansehen</a></article></div>
+            <div class="col-md-4"><article class="provider-card"><span class="icon-placeholder" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span><h3>Anbieter</h3><p>Durchsuche das Verzeichnis nach Unternehmen oder Städten.</p><a class="text-link" href="./anbieter/">Anbieter suchen</a></article></div>
+            <div class="col-md-4"><article class="provider-card"><span class="icon-placeholder" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h3>Bewertungen</h3><p>Erfahre, wie Fahrgasterfahrungen künftig eingeordnet werden sollen.</p><a class="text-link" href="./bewertungen/">Mehr über Bewertungen</a></article></div>
+          </div>
+        </div>
+      </section>
+      <!-- SECTION 3 END: Mobilität besser verstehen -->
+
+      <!-- SECTION 4 START: Anbieterverzeichnis -->
+      <section class="content-section" id="anbieter" aria-labelledby="providers-heading">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Anbieterverzeichnis</p>
+              <h2 id="providers-heading">Finde deinen Anbieter</h2>
+            </div>
+            <p>Die Einträge werden aus dem MOVORA-Supabase-Katalog geladen.</p>
+          </div>
+          <form class="provider-filters row g-3" role="search" data-provider-search>
+            <div class="col-lg-8">
+              <label class="form-label" for="provider-query">Anbieter oder Stadt</label>
+              <input class="form-control form-control-lg" id="provider-query" name="q" type="search" autocomplete="off" placeholder="Anbieter oder Stadt suchen" />
+            </div>
+            <div class="col-lg-4 d-flex align-items-end">
+              <button class="btn btn-primary btn-lg w-100" type="submit">Verzeichnis durchsuchen</button>
+            </div>
+          </form>
+          <p class="catalog-status" data-catalog-status role="status" aria-live="polite" aria-busy="true">
+            Verzeichnis wird geladen.
+          </p>
+          <div class="row g-3" data-provider-list aria-live="polite" aria-busy="true">
+            <div class="col-md-6 col-xl-4" aria-hidden="true">
+              <div class="provider-skeleton"><span class="skeleton-line skeleton-line--short"></span><span class="skeleton-line"></span><span class="skeleton-line skeleton-line--medium"></span><span class="skeleton-line skeleton-line--footer"></span></div>
+            </div>
+            <div class="col-md-6 col-xl-4" aria-hidden="true">
+              <div class="provider-skeleton"><span class="skeleton-line skeleton-line--short"></span><span class="skeleton-line"></span><span class="skeleton-line skeleton-line--medium"></span><span class="skeleton-line skeleton-line--footer"></span></div>
+            </div>
+            <div class="col-md-6 col-xl-4" aria-hidden="true">
+              <div class="provider-skeleton"><span class="skeleton-line skeleton-line--short"></span><span class="skeleton-line"></span><span class="skeleton-line skeleton-line--medium"></span><span class="skeleton-line skeleton-line--footer"></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- SECTION 4 END: Anbieterverzeichnis -->
+
+      <!-- SECTION 5 START: Bewertungsprinzip -->
+      <section class="principles-section" id="scoring" aria-labelledby="principles-heading">
+        <div class="container">
+          <div class="section-heading section-heading--light">
+            <div>
+              <p class="eyebrow">Bewertungsprinzip</p>
+              <h2 id="principles-heading">Erst die Daten. Dann die Bewertung.</h2>
+            </div>
+            <p>Ein Score erscheint erst, wenn Herkunft und Aussagekraft nachvollziehbar sind.</p>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <article class="principle-card">
+                <span class="principle-index">01</span>
+                <h3>Community Score</h3>
+                <p>Erfahrungen von Fahrgästen, getrennt von Betriebskennzahlen.</p>
+              </article>
+            </div>
+            <div class="col-md-4">
+              <article class="principle-card">
+                <span class="principle-index">02</span>
+                <h3>Operational Score</h3>
+                <p>Betriebsdaten mit Quelle, Zeitraum und verfügbarem Stichprobenumfang.</p>
+              </article>
+            </div>
+            <div class="col-md-4">
+              <article class="principle-card">
+                <span class="principle-index">03</span>
+                <h3>MOVORA Overall Score</h3>
+                <p>Kein Gesamtwert ohne freigegebene Methodik und ausreichend belegte Teilwerte.</p>
+              </article>
+            </div>
+          </div>
+          <p class="principles-note">Noch nicht ausreichend belegt? Dann zeigt MOVORA keinen Score.</p>
+        </div>
+      </section>
+      <!-- SECTION 5 END: Bewertungsprinzip -->
+      <!-- SECTION 6 START: Unternehmen -->
+      <section class="page-followup"><div class="container">
+        <h2>MOVORA gemeinsam weiterdenken</h2>
+        <p>Für Unternehmen sind nachvollziehbare Profile und ein geprüfter Zugang geplant.</p>
+        <a class="btn btn-outline-primary" href="./unternehmen/">Informationen für Unternehmen</a>
+      </div></section>
+      <!-- SECTION 6 END: Unternehmen -->
+    </main>
+    <!-- SECTION 7 START: Footer -->
+    <div data-site-footer></div>
+    <!-- SECTION 7 END: Footer -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

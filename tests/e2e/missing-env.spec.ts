@@ -22,6 +22,6 @@ test.describe("Fehlende Supabase-Konfiguration", () => {
     const response = await page.goto("/auth/login");
 
     expect(response?.status()).toBe(200);
-    await expect(page.getByLabel("Email")).toBeVisible();
+    await expect(page.getByLabel("E-Mail")).toBeVisible();
   });
 });

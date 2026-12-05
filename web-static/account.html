@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de" data-type="software">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f8fa" />
+    <meta name="site-kind" content="software" />
+    <meta name="page-type" content="software" />
+    <link rel="icon" href="data:," />
+    <meta name="description" content="Verwalte deine MOVORA-Sitzung." />
+    <title>Konto – MOVORA</title>
+  </head>
+  <body data-page="account">
+    <a class="skip-link" href="#main">Zum Inhalt</a>
+    <!-- SECTION 1 START: Header und Menü -->
+    <div data-site-header></div>
+    <!-- SECTION 1 END: Header und Menü -->
+    <main id="main" class="auth-page">
+      <div class="container">
+        <!-- SECTION 2 START: Konto -->
+        <section class="account-panel">
+          <p class="eyebrow">Persönlicher Bereich</p>
+          <h1>Dein Konto</h1>
+          <p class="catalog-status" data-account-status role="status" aria-live="polite">Sitzung wird geprüft.</p>
+          <dl class="account-details">
+            <div><dt>E-Mail-Adresse</dt><dd data-account-email>Wird geladen</dd></div>
+          </dl>
+          <button class="btn btn-outline-primary" type="button" data-sign-out>Abmelden</button>
+          <a class="btn btn-primary" href="./dashboard/">Persönlichen Bereich ansehen</a>
+        </section>
+        <!-- SECTION 2 END: Konto -->
+      </div>
+    </main>
+    <!-- SECTION 3 START: Footer -->
+    <div data-site-footer></div>
+    <!-- SECTION 3 END: Footer -->
+    <script type="module" src="/src/account-page.js"></script>
+  </body>
+</html>

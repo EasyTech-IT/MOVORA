@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="de" data-type="software">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="Das MOVORA UI-Kit: Farben, Typografie und wiederverwendbare Oberflächenbausteine." />
+    <title>UI-Kit – MOVORA</title>
+  </head>
+  <body data-page="ui-kit" data-root="..">
+    <a class="skip-link" href="#main">Zum Inhalt</a>
+    <!-- SECTION 1 START: Header und Menü -->
+    <div data-site-header></div>
+    <!-- SECTION 1 END: Header und Menü -->
+    <main id="main" class="ui-kit">
+      <svg class="kit-icon-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="kit-icon-train" viewBox="0 0 24 24"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1M9 15l-1-1m7 1 1-1M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5ZM8 19l-2 3m10-3 2 3"/></symbol>
+        <symbol id="kit-icon-bus" viewBox="0 0 24 24"><path d="M4 6 2 7m8-1h4m8 1-2-1M4 11h16M8 15h.01M16 15h.01M6 19v2m12 0v-2"/><rect width="16" height="16" x="4" y="3" rx="2"/></symbol>
+        <symbol id="kit-icon-taxi" viewBox="0 0 24 24"><path d="M10 2h4m7 6-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8m4 6h.01M17 14h.01M5 18v2m14-2v2"/><rect width="18" height="8" x="3" y="10" rx="2"/></symbol>
+        <symbol id="kit-icon-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+        <symbol id="kit-icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+        <symbol id="kit-icon-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+        <symbol id="kit-icon-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+        <symbol id="kit-icon-access" viewBox="0 0 24 24"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1M5 8l3-3 5.5 3-2.36 3.5M4.24 14.5a5 5 0 0 0 6.88 6m2.64-3a5 5 0 0 0-6.88-6"/></symbol>
+        <symbol id="kit-icon-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+        <symbol id="kit-icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-8h.01"/></symbol>
+        <symbol id="kit-icon-car" viewBox="0 0 24 24"><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8M7 14h.01M17 14h.01M5 18v2m14-2v2"/><rect width="18" height="8" x="3" y="10" rx="2"/></symbol>
+        <symbol id="kit-icon-bike" viewBox="0 0 24 24"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></symbol>
+        <symbol id="kit-icon-building" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18ZM6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4m-4 4h4m-4 4h4m-4 4h4"/></symbol>
+        <symbol id="kit-icon-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+        <symbol id="kit-icon-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+        <symbol id="kit-icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+        <symbol id="kit-icon-filter" viewBox="0 0 24 24"><path d="M21 4h-7m-4 0H3m18 8h-9m-4 0H3m18 8h-5m-4 0H3M14 2v4M8 10v4m8 4v4"/></symbol>
+        <symbol id="kit-icon-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zm-11-1 2 2 4-4"/></symbol>
+        <symbol id="kit-icon-chart" viewBox="0 0 24 24"><path d="M18 20V10m-6 10V4M6 20v-6"/></symbol>
+        <symbol id="kit-icon-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3m0 4h.01"/></symbol>
+        <symbol id="kit-icon-calendar" viewBox="0 0 24 24"><path d="M8 2v4m8-4v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/><rect width="18" height="18" x="3" y="4" rx="2"/></symbol>
+        <symbol id="kit-icon-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></symbol>
+        <symbol id="kit-icon-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
+        <symbol id="kit-icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+      </svg>
+      <div class="container kit-container">
+        <!-- SECTION 2 START: Einführung -->
+        <section class="kit-intro" aria-labelledby="kit-title">
+          <div class="kit-intro-copy">
+            <p class="kit-edition">MOVORA · UI-Kit <span>Entwurf</span></p>
+            <h1 id="kit-title">Klarheit für<br />jede Fahrt<span class="kit-title-dot">.</span></h1>
+            <p>Ein gemeinsamer Baukasten für eine freundliche, verständliche Mobilitätsplattform. Farben, Schrift und Komponenten – an einem Ort.</p>
+            <a class="btn btn-primary" href="#templates">Templates entdecken <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-outline-primary" href="#scoring">Score ansehen</a>
+          </div>
+          <div class="kit-intro-example">
+            <div class="kit-example-top"><span>Ansicht eines Anbieters</span><span class="kit-tag">Beispiel</span></div>
+            <div class="kit-route" aria-hidden="true"><span></span><i></i><span></span><i></i><span></span></div>
+            <h2>Mobilität verständlich machen.</h2>
+            <p>Gute Entscheidungen beginnen mit einer nachvollziehbaren Datenbasis.</p>
+            <div class="kit-example-note"><strong>Noch kein Score</strong><br />Es liegen nicht genügend Daten vor.</div>
+          </div>
+        </section>
+
+        <!-- SECTION 2 END: Einführung -->
+        <!-- SECTION 3 START: Bereichsnavigation -->
+        <nav class="kit-nav" aria-label="UI-Kit Bereiche">
+          <span>Auf dieser Seite</span>
+          <a href="#navigation">Navigation & Footer</a>
+          <a href="#templates">Templates</a>
+          <a href="#scoring">Scoring</a>
+          <a href="#icons">Icons</a>
+          <a href="#komponenten">Komponenten</a>
+          <a href="#muster">Muster</a>
+          <a href="#logo">Logo</a>
+          <a href="#farben">Farben</a>
+          <a href="#typografie">Typografie</a>
+          <a href="#zustaende">Zustände</a>
+          <a href="#regeln">Anwendung</a>
+        </nav>
+
+        <!-- SECTION 3 END: Bereichsnavigation -->
+        <!-- SECTION 4 START: Navigation und Footer -->
+        <section id="navigation" class="kit-section">
+          <div class="kit-section-heading">
+            <div><h2>Navigation mit Überblick.</h2></div>
+            <p>Ein Vorschlag mit Suchleiste und drei getrennten Navigationsinseln. Die Suche findet die hier verlinkten Seiten.</p>
+          </div>
+          <div class="kit-shell-preview">
+            <div class="kit-search-bar">
+              <span class="kit-preview-label">MOVORA · Vorschau</span>
+              <form class="kit-page-search" role="search" data-kit-search>
+                <label for="kit-page-query">Seiten durchsuchen</label>
+                <div class="kit-search-input">
+                  <svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-search"/></svg>
+                  <input id="kit-page-query" type="search" autocomplete="off" placeholder="Seite suchen, z. B. Anbieter" aria-controls="kit-search-results" />
+                  <button type="submit">Suchen</button>
+                </div>
+              </form>
+            </div>
+            <div class="kit-search-feedback">
+              <p data-kit-search-status role="status" aria-live="polite"></p>
+              <ul id="kit-search-results" class="kit-search-results" data-kit-search-results hidden>
+                <li data-search-terms="startseite home"><a href="../index.html">Startseite</a></li>
+                <li data-search-terms="mobilität bahn bus taxi verkehr"><a href="../mobilitaet/">Mobilität</a></li>
+                <li data-search-terms="anbieter unternehmen finden verzeichnis"><a href="../anbieter/">Anbieter</a></li>
+                <li data-search-terms="bewertungen erfahrungen rezensionen"><a href="../bewertungen/">Bewertungen</a></li>
+                <li data-search-terms="score bewertung methodik datenquellen"><a href="../score/">MOVORA Score</a></li>
+                <li data-search-terms="unternehmen business preise"><a href="../unternehmen/">Für Unternehmen</a></li>
+                <li data-search-terms="über uns kontakt faq mission"><a href="../ueber-uns/">Über MOVORA</a></li>
+                <li data-search-terms="konto anmelden login registrieren"><a href="../login.html">Konto und Anmeldung</a></li>
+                <li data-search-terms="rechtliches impressum datenschutz agb cookies"><a href="../rechtliches/">Rechtliches</a></li>
+              </ul>
+            </div>
+            <nav class="kit-island-navigation" aria-label="Navigationsvorschau">
+              <a class="kit-island kit-island-brand" href="../index.html" aria-label="MOVORA Startseite"><img src="../brand/movora-wordmark.webp" width="1474" height="228" alt="MOVORA" /></a>
+              <div class="kit-island kit-island-links"><a href="../mobilitaet/">Mobilität</a><a href="../anbieter/">Anbieter</a><a href="../bewertungen/">Bewertungen</a><a href="../score/">Score</a></div>
+              <div class="kit-island kit-island-account"><a href="../login.html">Anmelden</a><a class="kit-island-cta" href="../registrieren/">Konto öffnen</a></div>
+            </nav>
+            <div class="kit-shell-preview-copy"><strong>Gut informiert unterwegs.</strong><span>Dieser Seitenkopf mit Suche und drei Inseln wird auf allen Seiten genutzt.</span></div>
+          </div>
+          <div class="kit-template-heading kit-template-heading--next"><h3>Footer</h3><span>Vorschau · übersichtlich und hell</span></div>
+          <div class="kit-footer-preview">
+            <div class="kit-footer-intro"><img src="../brand/movora-primary.webp" width="1510" height="378" alt="MOVORA" /><p>Mobilitätsqualität verständlich und nachvollziehbar.</p></div>
+            <nav class="kit-footer-columns" aria-label="Footer-Vorschau">
+              <div><strong>Entdecken</strong><a href="../mobilitaet/">Mobilität</a><a href="../anbieter/">Anbieter</a><a href="../bewertungen/">Bewertungen</a></div>
+              <div><strong>MOVORA</strong><a href="../score/">Score & Methodik</a><a href="../unternehmen/">Für Unternehmen</a><a href="../ueber-uns/">Über uns</a></div>
+              <div><strong>Informationen</strong><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a><a href="../cookies/">Cookies</a></div>
+            </nav>
+            <div class="kit-footer-bottom"><span>MOVORA · Designvorschau</span><a href="#main">Nach oben ↑</a></div>
+          </div>
+        </section>
+
+        <!-- SECTION 4 END: Navigation und Footer -->
+        <!-- SECTION 5 START: Templates -->
+        <section id="templates" class="kit-section">
+          <div class="kit-section-heading">
+            <div><h2>So könnte MOVORA aussehen.</h2></div>
+            <p>Zwei vollständige Oberflächenentwürfe mit Bild, Navigation, Karten und Hinweisen. Alle Angaben sind Beispiele.</p>
+          </div>
+          <div class="kit-template-heading"><h3>Startseite</h3><span>Template · Gestaltungsvorschlag</span></div>
+          <article class="kit-template">
+            <div class="kit-template-bar"><span class="kit-template-brand"><span class="kit-logo-mask kit-logo-mask--symbol kit-logo-mask--blue" aria-hidden="true"></span>MOVORA</span><span class="kit-template-nav" aria-hidden="true">Mobilität &nbsp; Anbieter &nbsp; Bewertungen</span><span class="kit-template-bar-tag">Vorschau</span></div>
+            <div class="kit-template-hero">
+              <div class="kit-template-copy">
+                <span class="kit-badge kit-badge--info">Mobilität im Überblick</span>
+                <h4>Dein Weg. Deine Entscheidung.</h4>
+                <p>Entdecke Anbieter und sieh, welche Informationen hinter einer Bewertung stehen.</p>
+                <a class="btn btn-primary" href="#scoring">Score-Darstellung ansehen <svg class="kit-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+              </div>
+              <div class="kit-template-visual">
+                <img src="../images/ui-kit-bahn-ki.webp" alt="KI-generierter Entwurf eines Bahnsteigs mit Regionalzug" width="1440" height="960" loading="lazy" />
+                <div class="kit-picture-bubble kit-picture-bubble--top"><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-route"/></svg><span><strong>Mobilität vergleichen</strong><small>Darstellungsbeispiel</small></span></div>
+                <div class="kit-picture-bubble kit-picture-bubble--bottom"><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-info"/></svg><span><strong>Datenlage im Blick</strong><small>Keine echten Anbieterdaten</small></span></div>
+              </div>
+            </div>
+            <div class="kit-template-features">
+              <div><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-train"/></svg><strong>Bahn & Bus</strong><span>Mobilitätsarten entdecken</span></div>
+              <div><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-star"/></svg><strong>Erfahrungen</strong><span>Bewertungen einordnen</span></div>
+              <div><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-info"/></svg><strong>Transparenz</strong><span>Quellen nachvollziehen</span></div>
+            </div>
+          </article>
+          <div class="kit-template-heading kit-template-heading--next"><h3>Anbieterprofil</h3><span>Template · Beispiel ohne Live-Daten</span></div>
+          <article class="kit-profile-template">
+            <div class="kit-profile-image">
+              <img src="../images/ui-kit-bus-ki.webp" alt="KI-generierter Entwurf eines Stadtbusses an einer Haltestelle" width="1440" height="810" loading="lazy" />
+              <div class="kit-picture-bubble kit-picture-bubble--bottom"><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-message"/></svg><span><strong>Erfahrungen</strong><small>Hier noch nicht verfügbar</small></span></div>
+            </div>
+            <div class="kit-profile-content">
+              <span class="kit-badge kit-badge--info">Beispielprofil · Bus</span>
+              <h4>Ein Profil. Alle Informationen.</h4>
+              <p>Ein Beispiel dafür, wie Anbieter, Bewertungen und die verfügbare Datenbasis zusammenfinden.</p>
+              <div class="kit-profile-status"><span class="kit-status-dot kit-status-dot--gray"></span><span><strong>Noch kein Score</strong><small>Für dieses Beispiel sind keine echten Daten hinterlegt.</small></span></div>
+              <a class="btn btn-outline-primary" href="../score/">Methodik ansehen</a>
+            </div>
+          </article>
+          <p class="kit-example-disclaimer">Die Bilder wurden für diese Vorschau KI-generiert und zeigen keine realen Anbieter.</p>
+        </section>
+
+        <!-- SECTION 5 END: Templates -->
+        <!-- SECTION 6 START: Scoring -->
+        <section id="scoring" class="kit-section">
+          <div class="kit-section-heading">
+            <div><h2>Scores sichtbar einordnen.</h2></div>
+            <p>Eine Animation und fünf Farbbeispiele – immer mit Text, damit die Bedeutung nicht allein von der Farbe abhängt.</p>
+          </div>
+          <div class="kit-score-stage">
+            <div class="kit-meter-card">
+              <div class="kit-meter" role="img" aria-label="Synthetisches Gestaltungsbeispiel: Score 82 von 100. Keine echte Bewertung.">
+                <svg class="kit-meter-track" viewBox="0 0 160 110" aria-hidden="true"><path d="M24 83 A58 58 0 1 1 136 83" pathLength="100"/></svg>
+                <svg class="kit-meter-fill" data-score-fill viewBox="0 0 160 110" aria-hidden="true"><path d="M24 83 A58 58 0 1 1 136 83" pathLength="100" stroke-dasharray="82 100"/></svg>
+                <div class="kit-meter-value" aria-hidden="true"><strong>82</strong><span>/ 100</span></div>
+              </div>
+              <span class="kit-score-pill kit-score-pill--green">Positives Beispiel</span>
+              <p>Score-Vorschau · synthetisch</p>
+            </div>
+            <div class="kit-score-explanation">
+              <h3>Ein Score erklärt sich nicht allein.</h3>
+              <p>Wert, Beschreibung und Datenbasis gehören zusammen. Die Animation ist eine Vorschau und startet nur auf Wunsch.</p>
+              <button class="btn btn-outline-primary" type="button" data-score-replay>Animation abspielen</button>
+              <p class="kit-motion-status" data-score-status role="status" aria-live="polite"></p>
+              <p class="kit-score-disclaimer"><strong>Wichtig:</strong> Alle Werte und Farbzuordnungen sind synthetische Designbeispiele. Grenzwerte und Methodik sind nicht freigegeben.</p>
+            </div>
+          </div>
+          <div class="kit-score-colors" aria-label="Vorgeschlagene Score-Farbbeispiele">
+            <div><span class="kit-score-swatch kit-score-swatch--green"></span><strong>Grün</strong><span>Positiv</span></div>
+            <div><span class="kit-score-swatch kit-score-swatch--yellow"></span><strong>Gelb</strong><span>Hinweis</span></div>
+            <div><span class="kit-score-swatch kit-score-swatch--orange"></span><strong>Orange</strong><span>Auffällig</span></div>
+            <div><span class="kit-score-swatch kit-score-swatch--red"></span><strong>Rot</strong><span>Kritisch</span></div>
+            <div><span class="kit-score-swatch kit-score-swatch--gray"></span><strong>Grau</strong><span>Keine Daten</span></div>
+          </div>
+        </section>
+
+        <!-- SECTION 6 END: Scoring -->
+        <!-- SECTION 7 START: Icons -->
+        <section id="icons" class="kit-section">
+          <div class="kit-section-heading">
+            <div><h2>Icons für jeden Weg.</h2></div>
+            <p>Klare, kräftige Linien statt gefüllter Symbole. Die Icons bleiben durch Text und einheitliche Strichstärke verständlich.</p>
+          </div>
+          <div class="kit-icon-gallery">
+            <div><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-train"/></svg><strong>Bahn</strong></div>
+            <div><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-bus"/></svg><strong>Bus</strong></div>
+            <div><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-taxi"/></svg><strong>Taxi</strong></div>
+            <div><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-pin"/></svg><strong>Ort</strong></div>
+            <div><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-route"/></svg><strong>Strecke</strong></div>
+            <div><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-clock"/></svg><strong>Zeit</strong></div>
+            <div><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-star"/></svg><strong>Bewertung</strong></div>
+            <div><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-access"/></svg><strong>Barrierefreiheit</strong></div>
+            <div><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-message"/></svg><strong>Erfahrung</strong></div>
+            <div><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-info"/></svg><strong>Information</strong></div>
+            <div><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-car"/></svg><strong>Autovermietung</strong></div>
+            <div><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-bike"/></svg><strong>Fahrrad</strong></div>
+            <div><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-building"/></svg><strong>Unternehmen</strong></div>
+            <div><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-search"/></svg><strong>Suche</strong></div>
+            <div><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-heart"/></svg><strong>Favoriten</strong></div>
+            <div><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-user"/></svg><strong>Konto</strong></div>
+            <div><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-filter"/></svg><strong>Filter</strong></div>
+            <div><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-shield"/></svg><strong>Datenschutz</strong></div>
+            <div><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-chart"/></svg><strong>Statistik</strong></div>
+            <div><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-help"/></svg><strong>Hilfe</strong></div>
+            <div><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-calendar"/></svg><strong>Datum</strong></div>
+            <div><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-card"/></svg><strong>Zahlung</strong></div>
+            <div><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-mail"/></svg><strong>Kontakt</strong></div>
+            <div><svg class="kit-line-icon" aria-hidden="true"><use href="#kit-icon-menu"/></svg><strong>Menü</strong></div>
+          </div>
+        </section>
+
+        <!-- SECTION 7 END: Icons -->
+        <!-- SECTION 8 START: Logo -->
+        <section id="logo" class="kit-section">
+          <div class="kit-section-heading">
+            <div><h2>Ein Logo, drei Einsätze.</h2></div>
+            <p>Die Bildvorlage als vollständiges Logo, Symbol und Wortmarke – passend zum jeweiligen Hintergrund.</p>
+          </div>
+          <div class="kit-logo-grid">
+            <article class="kit-logo-card">
+              <div class="kit-logo-surface kit-logo-surface--white"><img src="../brand/movora-primary.webp" alt="MOVORA – Mobilitätsqualität bewerten und vergleichen" width="1510" height="378" /></div>
+              <div class="kit-logo-description"><h3>Primärlogo</h3><p>Für großzügige Flächen und Markenauftritte.</p><a href="../brand/movora-primary-4k.png" download>4K-PNG herunterladen</a></div>
+            </article>
+            <article class="kit-logo-card">
+              <div class="kit-logo-surface kit-logo-surface--blue"><span class="kit-logo-mask kit-logo-mask--symbol kit-logo-mask--gold" role="img" aria-label="MOVORA Symbol in Gelb"></span></div>
+              <div class="kit-logo-description"><h3>Symbol</h3><p>Für kompakte Flächen und App-Symbole.</p><a href="../brand/movora-symbol-4k.png" download>4K-PNG herunterladen</a></div>
+            </article>
+            <article class="kit-logo-card">
+              <div class="kit-logo-surface kit-logo-surface--yellow"><span class="kit-logo-mask kit-logo-mask--wordmark kit-logo-mask--blue" role="img" aria-label="MOVORA Wortmarke in Blau"></span></div>
+              <div class="kit-logo-description"><h3>Wortmarke</h3><p>Für klare Absender auf schmalen Flächen.</p><a href="../brand/movora-wordmark-4k.png" download>4K-PNG herunterladen</a></div>
+            </article>
+          </div>
+          <div class="kit-logo-variants">
+            <div class="kit-logo-variant kit-logo-surface--blue"><span class="kit-logo-mask kit-logo-mask--primary kit-logo-mask--white" role="img" aria-label="Vollständiges MOVORA Logo in Weiß"></span></div>
+            <p>Auf Blau sorgt die weiße Variante für Lesbarkeit; Gelb eignet sich als Akzent. Die 4K-Dateien sind aus der bereitgestellten Rastervorlage hochskaliert. Für verlustfreies Zoomen wird eine originale Vektordatei benötigt.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 8 END: Logo -->
+        <!-- SECTION 9 START: Farben -->
+        <section id="farben" class="kit-section">
+          <div class="kit-section-heading">
+            <div><p class="kit-category">Grundlagen</p><h2>Farben mit Absicht.</h2></div>
+            <p>Helle Flächen schaffen Ruhe. Blau führt, Gelb setzt bewusst Akzente und dunkle Schrift sorgt für Klarheit.</p>
+          </div>
+          <div class="kit-swatches">
+            <div class="kit-swatch"><div class="kit-swatch-color kit-swatch--blue"></div><strong>Ultramarine Blue</strong><span>#3670FF · Markenfarbe</span></div>
+            <div class="kit-swatch"><div class="kit-swatch-color kit-swatch--gold"></div><strong>Golden</strong><span>#F9D601 · Akzent</span></div>
+            <div class="kit-swatch"><div class="kit-swatch-color kit-swatch--white"></div><strong>Weiß</strong><span>#FFFFFF · Fläche</span></div>
+            <div class="kit-swatch"><div class="kit-swatch-color kit-swatch--gray"></div><strong>Bright Gray</strong><span>#EFEFEF · Fläche</span></div>
+            <div class="kit-swatch"><div class="kit-swatch-color kit-swatch--black"></div><strong>Chinese Black</strong><span>#171717 · Text</span></div>
+          </div>
+          <p class="kit-color-note"><strong>Lesbarkeit zuerst:</strong> Für weiße Schrift auf blauen Buttons verwenden wir das dunklere Aktionsblau <code>#2454C6</code>. Das Originalblau bleibt Markenfarbe.</p>
+        </section>
+
+        <!-- SECTION 9 END: Farben -->
+        <!-- SECTION 10 START: Typografie -->
+        <section id="typografie" class="kit-section">
+          <div class="kit-section-heading">
+            <div><p class="kit-category">Grundlagen</p><h2>Worte geben Richtung.</h2></div>
+            <p>Montserrat verbindet markante Überschriften mit ruhigem, gut lesbarem Fließtext.</p>
+          </div>
+          <div class="kit-type-grid">
+            <div class="kit-type-display">
+              <span class="kit-label">Montserrat ExtraBold · Überschrift</span>
+              <p>Gut unterwegs.<br /><span>Gut informiert.</span></p>
+            </div>
+            <div class="kit-type-body">
+              <span class="kit-label">Montserrat Regular · Fließtext</span>
+              <p>Ob Bahn, Bus oder Taxi: Informationen sollen schnell verständlich sein – und zeigen, worauf sie beruhen.</p>
+              <div class="kit-type-meta"><span>Überschrift <strong>800</strong></span><span>Fließtext <strong>400</strong></span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 10 END: Typografie -->
+        <!-- SECTION 11 START: Komponenten -->
+        <section id="komponenten" class="kit-section">
+          <div class="kit-section-heading">
+            <div><p class="kit-category">Bausteine</p><h2>Für echte Aufgaben.</h2></div>
+            <p>Wiedererkennbare Bedienelemente für die kleinen Entscheidungen auf jeder Seite.</p>
+          </div>
+          <div class="kit-components-grid">
+            <div class="kit-panel">
+              <div class="kit-panel-heading"><h3>Schaltflächen</h3><span>Aktionen</span></div>
+              <p>Eine Hauptaktion pro Bereich. Weitere Aktionen bleiben zurückhaltend.</p>
+              <div class="kit-button-row">
+                <button class="btn btn-primary" type="button" data-open-kit-dialog>Hinweis öffnen <svg class="kit-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                <a class="btn btn-outline-primary" href="#muster">Muster ansehen <svg class="kit-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                <a class="btn kit-btn-quiet" href="#logo">Zum Logo</a>
+                <button class="btn btn-primary" type="button" disabled>Deaktiviert</button>
+              </div>
+              <small>Hinweis und Links zeigen die Interaktion; die letzte Schaltfläche ist bewusst deaktiviert.</small>
+            </div>
+            <div class="kit-panel">
+              <div class="kit-panel-heading"><h3>Formularfelder</h3><span>Eingaben</span></div>
+              <div class="kit-fields">
+                <div><label class="form-label" for="kit-search">Anbieter suchen</label><input class="form-control" id="kit-search" type="search" placeholder="Name eingeben" aria-describedby="kit-search-help" /><small id="kit-search-help">Beispiel: Die Suche wird hier nicht abgesendet.</small></div>
+                <div><label class="form-label" for="kit-category">Mobilitätsart</label><select class="form-select" id="kit-category"><option>Alle Mobilitätsarten</option><option>Bahn</option><option>Bus</option><option>Taxi</option></select></div>
+                <div><label class="form-label" for="kit-invalid">Beispiel für einen Eingabefehler</label><input class="form-control kit-input-error" id="kit-invalid" aria-invalid="true" aria-describedby="kit-error-help" /><small id="kit-error-help" class="kit-error-help">Bitte einen Namen eingeben. Dies ist ein Beispiel.</small></div>
+                <div class="form-check"><input class="form-check-input" id="kit-check" type="checkbox" /><label class="form-check-label" for="kit-check">Nur Anbieter mit Daten anzeigen</label></div>
+              </div>
+            </div>
+          </div>
+          <div class="kit-pattern-row">
+            <div><span class="kit-label">Karten</span><h3>Informationen, die sich einordnen lassen.</h3><p>Eine klare Überschrift, ein kurzer Kontext und der nächste sinnvolle Schritt.</p></div>
+            <article class="kit-provider">
+              <div class="kit-provider-top"><span class="kit-provider-mark" aria-hidden="true"><span class="kit-logo-mask kit-logo-mask--symbol kit-logo-mask--blue"></span></span><span class="kit-badge kit-badge--neutral">Beispiel</span></div>
+              <h4>Mobilitätsanbieter</h4>
+              <p>Ein exemplarisches Profil – ohne echte Anbieter- oder Bewertungsdaten.</p>
+              <div class="kit-provider-bottom"><span>Score nicht verfügbar</span><a href="../score/">Methodik ansehen <span aria-hidden="true">→</span></a></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION 11 END: Komponenten -->
+        <!-- SECTION 12 START: Muster -->
+        <section id="muster" class="kit-section">
+          <div class="kit-section-heading">
+            <div><h2>Beispiele für unterwegs.</h2></div>
+            <p>Hinweise, Bilder und ausklappbare Informationen unterstützen die Orientierung – ohne fehlende Daten zu erfinden.</p>
+          </div>
+          <div class="kit-patterns">
+            <div class="kit-photo-composition">
+              <img src="../images/bahnhof-muenchen.webp" alt="U-Bahn-Züge an einem Münchner Bahnsteig" width="1440" height="960" loading="lazy" />
+              <div class="kit-float-note"><svg class="kit-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span><strong>Unterwegs mit Überblick</strong><small>Bild- und Hinweismuster</small></span></div>
+            </div>
+            <div class="kit-pattern-copy">
+              <span class="kit-badge kit-badge--info">Information</span>
+              <h3>Hinweise, die beim Verstehen helfen.</h3>
+              <p>Kurze Botschaften stehen nah am Inhalt. Mehr Details lassen sich bei Bedarf öffnen.</p>
+              <details class="kit-details">
+                <summary>Was zeigt dieser Hinweis?<span aria-hidden="true"></span></summary>
+                <p>Er zeigt eine mögliche Gestaltung. Die Datenlage eines echten Anbieters wird hier nicht dargestellt.</p>
+              </details>
+              <details class="kit-details">
+                <summary>Wie werden Daten eingeordnet?<span aria-hidden="true"></span></summary>
+                <p>Herkunft, Aktualität und ausreichende Datenbasis müssen vor einer Veröffentlichung geprüft werden.</p>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 12 END: Muster -->
+        <!-- SECTION 13 START: Zustände -->
+        <section id="zustaende" class="kit-section">
+          <div class="kit-section-heading">
+            <div><p class="kit-category">Kommunikation</p><h2>Jeder Zustand zählt.</h2></div>
+            <p>Status wird immer mit Text erklärt – niemals nur durch Farbe.</p>
+          </div>
+          <div class="kit-state-grid">
+            <article class="kit-state"><span class="kit-badge kit-badge--info">Wird geladen</span><h3>Einen Moment bitte</h3><p>Informationen werden geladen. Dieser Zustand ist ein Beispiel.</p><div class="kit-loading" aria-hidden="true"><span></span><span></span></div></article>
+            <article class="kit-state"><span class="kit-badge kit-badge--neutral">Noch keine Daten</span><h3>Hier ist noch Platz</h3><p>Wenn Daten verfügbar sind, erscheinen sie an dieser Stelle.</p></article>
+            <article class="kit-state"><span class="kit-badge kit-badge--error">Fehler</span><h3>Das hat nicht geklappt</h3><p>Bitte versuche es erneut. Diese Meldung ist ein Beispiel.</p></article>
+          </div>
+        </section>
+
+        <!-- SECTION 13 END: Zustände -->
+        <!-- SECTION 14 START: Anwendung -->
+        <section id="regeln" class="kit-section kit-guidelines">
+          <div><p class="kit-category">Anwendung</p><h2>Ein System, viele Wege.</h2><p>Dieses Kit ist ein eigenständiger Entwurf. Die bestehende Website verwendet weiterhin ihre bisherigen Farben und Inter.</p></div>
+          <div class="kit-guideline-list">
+            <div><strong>4 px</strong><span>Grundraster für Abstände</span></div>
+            <div><strong>44 px</strong><span>Mindestens für Bedienelemente</span></div>
+            <div><strong>Hell</strong><span>Ruhige Flächen, kein Dunkelmodus</span></div>
+            <div><strong>Transparent</strong><span>Fehlende Daten bleiben sichtbar</span></div>
+          </div>
+        </section>
+        <!-- SECTION 14 END: Anwendung -->
+      </div>
+      <dialog class="kit-dialog" aria-labelledby="kit-dialog-title" aria-describedby="kit-dialog-copy">
+        <form method="dialog">
+          <span class="kit-badge kit-badge--info">Datenhinweis · Beispiel</span>
+          <h2 id="kit-dialog-title">Erst die Daten, dann der Score.</h2>
+          <p id="kit-dialog-copy">Ein MOVORA Score wird erst angezeigt, wenn ausreichend belastbare Daten vorliegen. Dieses Pop-up ist ein Beispiel für das UI-Kit.</p>
+          <button class="btn btn-primary" type="submit" autofocus>Verstanden</button>
+        </form>
+      </dialog>
+    </main>
+    <!-- SECTION 15 START: Footer -->
+    <div data-site-footer></div>
+    <!-- SECTION 15 END: Footer -->
+    <script type="module" src="/src/ui-kit.js"></script>
+  </body>
+</html>

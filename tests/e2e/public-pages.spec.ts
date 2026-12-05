@@ -36,7 +36,7 @@ test.describe("Öffentliche Seiten", () => {
     await page.getByRole("link", { name: "Login" }).click();
 
     await expect(page).toHaveURL(/\/auth\/login$/);
-    await expect(page.getByRole("button", { name: "Login" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Anmelden" })).toBeVisible();
   });
 
   test("Entdecken filtert nach Verkehrsmittel und paginiert", async ({ page }) => {
@@ -73,16 +73,16 @@ test.describe("Öffentliche Seiten", () => {
     const response = await page.goto("/auth/login");
 
     expect(response?.status()).toBe(200);
-    await expect(page.getByLabel("Email")).toBeVisible();
-    await expect(page.getByLabel("Password")).toBeVisible();
+    await expect(page.getByLabel("E-Mail")).toBeVisible();
+    await expect(page.getByLabel("Passwort")).toBeVisible();
   });
 
   test("Registrierungsseite ist erreichbar und verlinkt zurück zum Login", async ({ page }) => {
     const response = await page.goto("/auth/sign-up");
 
     expect(response?.status()).toBe(200);
-    await expect(page.getByRole("button", { name: "Sign up" })).toBeVisible();
-    await page.getByRole("link", { name: "Login" }).click();
+    await expect(page.getByRole("button", { name: "Registrieren" })).toBeVisible();
+    await page.getByRole("link", { name: "Anmelden" }).click();
 
     await expect(page).toHaveURL(/\/auth\/login$/);
   });
