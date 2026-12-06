@@ -48,6 +48,7 @@ const noEnvServer = {
     STRIPE_WEBHOOK_SECRET: "",
     E2E_USER_EMAIL: "",
     E2E_USER_PASSWORD: "",
+    E2E_SUPABASE_SERVICE_ROLE_KEY: "",
     NEXT_DIST_DIR: ".next-noenv",
   },
 };
@@ -68,6 +69,7 @@ const invalidEnvServer = {
     STRIPE_WEBHOOK_SECRET: "",
     E2E_USER_EMAIL: "",
     E2E_USER_PASSWORD: "",
+    E2E_SUPABASE_SERVICE_ROLE_KEY: "",
     NEXT_DIST_DIR: ".next-invalid",
   },
 };
@@ -118,6 +120,7 @@ export default defineConfig({
             STRIPE_WEBHOOK_SECRET: "",
             E2E_USER_EMAIL: "",
             E2E_USER_PASSWORD: "",
+            E2E_SUPABASE_SERVICE_ROLE_KEY: "",
           },
         },
         noEnvServer,

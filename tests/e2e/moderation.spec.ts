@@ -1,5 +1,3 @@
-import { execSync } from "node:child_process";
-import { readFileSync } from "node:fs";
 import { randomBytes } from "node:crypto";
 import { expect, test } from "@playwright/test";
 
@@ -12,7 +10,7 @@ const publishableKey = process.env.E2E_SUPABASE_PUBLISHABLE_KEY;
 const serviceKey = process.env.E2E_SUPABASE_SERVICE_ROLE_KEY;
 const PRODUCTION_REF = "zbsefcdaqnpqjdciafym";
 const TEST_REF = "fokctzhbhxhvlsgpompc";
-const configured = Boolean(baseUrl && publishableKey && serviceKey) && !baseUrl?.includes(PRODUCTION_REF);
+const configured = Boolean(baseUrl && publishableKey && serviceKey) && !baseUrl?.includes(PRODUCTION_REF) && Boolean(baseUrl?.includes(TEST_REF));
 
 type Role = "normal" | "data_operator" | "moderator" | "admin";
 type Account = { id: string; email: string; password: string; token: string };
@@ -50,18 +48,20 @@ async function createAccount(role: Role): Promise<Account> {
   return { id, email, password, token: access_token };
 }
 
-// service_role darf user_roles absichtlich nicht schreiben; Rollen werden wie in der Produktion per SQL vergeben.
-function sql<T = Record<string, unknown>>(query: string): T[] {
-  const linked = JSON.parse(readFileSync("supabase/.temp/linked-project.json", "utf8")).ref as string;
-  expect(linked, "Supabase-CLI muss mit dem Testprojekt verknüpft sein").toBe(TEST_REF);
-  const out = execSync(`npx supabase db query --linked --yes "${query}"`, { stdio: ["ignore", "pipe", "ignore"] }).toString();
-  return JSON.parse(out.slice(out.indexOf("{"))).rows ?? [];
+// service_role darf user_roles absichtlich nicht schreiben. Rollenvergabe und Aufräumen laufen über
+// eng begrenzte e2e_*-Funktionen (supabase/e2e/test-project-helpers.sql), die nur im Testprojekt existieren.
+async function helper<T>(fn: string, body: object = {}): Promise<T> {
+  const res = await rest(`rpc/${fn}`, { method: "POST", headers: serviceHeaders(), body: JSON.stringify(body) });
+  expect(res.ok, `${fn} fehlgeschlagen (${res.status}); Hilfsfunktionen im Testprojekt eingespielt?`).toBe(true);
+  const text = await res.text();
+  return (text ? JSON.parse(text) : null) as T;
 }
 
-function assignRoles() {
-  const values = (["data_operator", "moderator", "admin"] as const).map((role) => `('${accounts[role].id}', '${role}')`).join(", ");
-  sql(`insert into public.user_roles (user_id, role) values ${values}`);
-}
+const assignRoles = () =>
+  helper("e2e_assign_roles", {
+    p_user_ids: (["data_operator", "moderator", "admin"] as const).map((role) => accounts[role].id),
+    p_roles: ["data_operator", "moderator", "admin"],
+  });
 
 async function createReview(label: string): Promise<string> {
   const res = await rest("reviews", {
@@ -84,7 +84,7 @@ async function createReview(label: string): Promise<string> {
   return row.id;
 }
 
-const reviewStatus = async (id: string) => sql<{ status: string }>(`select status from public.reviews where id = '${id}'`)[0]?.status;
+const reviewStatus = (id: string) => helper<string | null>("e2e_review_status", { p_id: id });
 
 test.describe.configure({ mode: "serial" });
 
@@ -99,9 +99,9 @@ test.describe("Review-Moderation und Rollenrechte (Testprojekt)", () => {
   test.beforeAll(async () => {
     for (const role of ["normal", "data_operator", "moderator", "admin"] as Role[]) accounts[role] = await createAccount(role);
 
-    assignRoles();
+    await assignRoles();
 
-    companyId = sql<{ id: string }>("select id from public.companies limit 1")[0]?.id;
+    companyId = (await helper<string | null>("e2e_company_id")) ?? "";
     expect(companyId, "Testprojekt braucht mindestens ein Unternehmen").toBeTruthy();
 
     approveId = await createReview("freigeben");
@@ -111,14 +111,14 @@ test.describe("Review-Moderation und Rollenrechte (Testprojekt)", () => {
   });
 
   test.afterAll(async () => {
-    if (reviewIds.length) sql(`delete from public.reviews where id in ('${reviewIds.join("','")}')`);
+    if (reviewIds.length) await helper("e2e_delete_reviews", { p_ids: reviewIds });
     for (const account of Object.values(accounts)) {
       if (account?.id) await fetch(`${baseUrl}/auth/v1/admin/users/${account.id}`, { method: "DELETE", headers: serviceHeaders() });
     }
   });
 
   test("Rollen gehören ausschließlich den Testkonten", async () => {
-    const rows = sql<{ user_id: string; role: string }>("select user_id, role from public.user_roles where user_id in (select id from auth.users where email like 'e2e-%')");
+    const rows = await helper<{ user_id: string; role: string }[]>("e2e_roles_of_test_accounts");
     const mine = new Set([accounts.data_operator.id, accounts.moderator.id, accounts.admin.id]);
     expect(rows.every((row) => mine.has(row.user_id))).toBe(true);
     expect(rows.find((row) => row.user_id === accounts.normal.id)).toBeUndefined();
@@ -137,8 +137,8 @@ test.describe("Review-Moderation und Rollenrechte (Testprojekt)", () => {
       body: JSON.stringify({ role: "super_admin" }),
     });
     if (update.ok) expect(await update.json()).toEqual([]);
-    const roles = sql(`select role from public.user_roles where user_id = '${accounts.moderator.id}'`);
-    expect(roles).toEqual([{ role: "moderator" }]);
+    const roles = (await helper<{ user_id: string; role: string }[]>("e2e_roles_of_test_accounts")).filter((row) => row.user_id === accounts.moderator.id);
+    expect(roles.map((row) => row.role)).toEqual(["moderator"]);
   });
 
   test("Moderator und Admin listen ausstehende Bewertungen", async () => {
