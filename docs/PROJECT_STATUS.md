@@ -124,6 +124,13 @@ Alle 12 Review-Anmerkungen wurden umgesetzt: `data_operator` aus Review-Moderati
 
 Lokal bestanden: Lint, TypeScript, Unit (12/12), Static-Tests (16/16), `pages:check`, Static-Build, Next.js-Build, Playwright 20 bestanden / 1 übersprungen (Auth-Login ohne Testkonto), Static-E2E 53/53. Die Moderationsmigration ist noch auf keinem Supabase-Projekt angewendet; der Auth-Login-Test bleibt übersprungen (nicht bestanden), bis Publishable Key und Testkonto für `movora-test` lokal gesetzt sind. Der CI-Lauf für diese Korrekturen steht aus.
 
+## E2E-Testprojekt `movora-test` (Stand Verifikation)
+
+- Bestanden: `.env.e2e.local` ist git-ignoriert und ungetrackt; `E2E_SUPABASE_URL` zeigt auf `fokctzhbhxhvlsgpompc`, Produktions-Ref ist durch Guard in `playwright.config.ts` ausgeschlossen.
+- Fehlgeschlagen: Auth-Login-Test (`authenticated.spec.ts`) mit „Invalid login credentials“. Ursache vermutlich: Testkonto existiert nicht in `movora-test` oder Zugangsdaten stimmen nicht. Kein Codefehler festgestellt.
+- Blockiert: Migrationen auf `movora-test` (Datenbankpasswort muss lokal und interaktiv eingegeben werden), damit auch Prüfung von Tabellen, RLS und Moderationsrechten sowie RLS-Tests.
+- NOT IMPLEMENTED: automatisierte RLS-/Rollen-Tests gegen die Datenbank.
+
 ## Erreichte Meilensteine
 
 | Bereich / Aufgabe | Status | Nachweis und Grenze |
