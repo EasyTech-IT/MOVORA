@@ -127,9 +127,13 @@ Lokal bestanden: Lint, TypeScript, Unit (12/12), Static-Tests (16/16), `pages:ch
 ## E2E-Testprojekt `movora-test` (Stand Verifikation)
 
 - Bestanden: `.env.e2e.local` ist git-ignoriert und ungetrackt; `E2E_SUPABASE_URL` zeigt auf `fokctzhbhxhvlsgpompc`, Produktions-Ref ist durch Guard in `playwright.config.ts` ausgeschlossen.
-- Fehlgeschlagen: Auth-Login-Test (`authenticated.spec.ts`) mit „Invalid login credentials“. Ursache vermutlich: Testkonto existiert nicht in `movora-test` oder Zugangsdaten stimmen nicht. Kein Codefehler festgestellt.
-- Blockiert: Migrationen auf `movora-test` (Datenbankpasswort muss lokal und interaktiv eingegeben werden), damit auch Prüfung von Tabellen, RLS und Moderationsrechten sowie RLS-Tests.
-- NOT IMPLEMENTED: automatisierte RLS-/Rollen-Tests gegen die Datenbank.
+- Behoben: Der frühere Login-Fehler lag an einem falschen Publishable Key und einem fehlenden Testkonto in `movora-test`; beides wurde lokal korrigiert (nicht in Git).
+- Bestanden: Alle 14 Migrationen wurden nur auf `movora-test` angewendet (Supabase CLI, verknüpftes Projekt, Produktion unberührt). 42 Tabellen, alle mit RLS, 59 Policies; `departure_observations` hat bewusst keine Policy (nur service_role). `moderate_review()` enthält `for update` und kein `data_operator`; `anon` darf sie nicht ausführen.
+- Bestanden: Auth-Login-Test und Zugriff auf `/protected` mit Testkonto.
+- Bestanden: `tests/e2e/rls.spec.ts` (4 Tests): Nutzer ohne Rolle sieht keine `user_roles`/`audit_log`-Daten, kann sich keine Rolle zuweisen, darf Moderationsfunktionen nicht aufrufen; anonym ebenso.
+- Gesamtlauf lokal: Lint, TypeScript, Unit 12/12, Static-Tests 16/16, Playwright 25/25 (0 übersprungen), Static-E2E 53/53.
+- NOT IMPLEMENTED: Tests mit echten Moderator-/Admin-Konten (Freigabe/Ablehnung, Audit-Eintrag, Rollenwechsel), Review-Erstellen/Bearbeiten/Löschen, Passwort-Reset-E2E, Registrierung gegen Testprojekt (E-Mail-Versandlimit erreicht, Konto per Admin-API angelegt).
+- Offen: Dev-Server-Warnung `Date.now()` bei `/protected` (AuthButton im Layout); Test besteht, Build erfolgreich.
 
 ## Erreichte Meilensteine
 
