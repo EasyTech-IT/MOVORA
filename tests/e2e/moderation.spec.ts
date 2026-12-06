@@ -119,9 +119,11 @@ test.describe("Review-Moderation und Rollenrechte (Testprojekt)", () => {
 
   test("Rollen gehören ausschließlich den Testkonten", async () => {
     const rows = await helper<{ user_id: string; role: string }[]>("e2e_roles_of_test_accounts");
-    const mine = new Set([accounts.data_operator.id, accounts.moderator.id, accounts.admin.id]);
-    expect(rows.every((row) => mine.has(row.user_id))).toBe(true);
-    expect(rows.find((row) => row.user_id === accounts.normal.id)).toBeUndefined();
+    const rolesOf = (id: string) => rows.filter((row) => row.user_id === id).map((row) => row.role);
+    expect(rolesOf(accounts.data_operator.id)).toEqual(["data_operator"]);
+    expect(rolesOf(accounts.moderator.id)).toEqual(["moderator"]);
+    expect(rolesOf(accounts.admin.id)).toEqual(["admin"]);
+    expect(rolesOf(accounts.normal.id)).toEqual([]);
   });
 
   test("Normale Nutzer können ihre Rolle nicht ändern", async () => {
