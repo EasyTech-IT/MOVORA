@@ -137,6 +137,9 @@ Lokal bestanden: Lint, TypeScript, Unit (12/12), Static-Tests (16/16), `pages:ch
 - Behoben (echter Fund): `reviews` und `audit_log` hatten Policies, aber keine Tabellenrechte für API-Rollen; Review-Formular und Audit-Lesezugriff wären im Testprojekt fehlgeschlagen. Neue Migrationen `20261203050000_reviews_api_grants.sql` (select anon/authenticated, insert/update nur Inhaltsspalten) und `20261203060000_audit_log_read_grant.sql` (select, Policy begrenzt auf Admins). Nur auf `movora-test` angewendet, **auf Produktion noch nicht**; vor dem Produktiv-Rollout prüfen und freigeben.
 - Gesamtlauf lokal: Lint, TypeScript, Unit 12/12, Static 16/16, `pages:check`, beide Builds, Playwright 34/34 (0 übersprungen), Static-E2E 53/53.
 - BLOCKED in CI: GitHub Actions hat keine `E2E_SUPABASE_*`-Secrets; Auth-, RLS- und Moderationstests werden dort übersprungen und gelten nur lokal als bestanden.
+- CI-Ergebnis für Commit `cb84ef0` (Läufe #9 push und #10 pull_request, beide `success`): alle Schritte grün (Lint, Type-Check, Unit, `pages:check`, Static-Tests, beide Builds, Chromium-Installation). Playwright (Next.js): 20 bestanden, 14 übersprungen (1 Auth, 4 RLS, 9 Moderation, wegen fehlender `E2E_SUPABASE_*`-Secrets). Static-E2E: 53 bestanden. Übersprungene Tests zählen nicht als bestanden.
+- Produktion `zbsefcdaqnpqjdciafym`: In dieser Arbeit wurde keine Verbindung dazu genutzt und keine Migration darauf angewendet; die CLI ist auf `fokctzhbhxhvlsgpompc` verknüpft. Die Migrationen `20261203050000` und `20261203060000` sind im PR enthalten, aber produktiv noch nicht ausgerollt.
+- Offen: Testprojekt-Secrets in GitHub hinterlegen (damit Auth-/RLS-/Moderationstests in CI laufen), Migrationen nach Review auf Produktion ausrollen (nur mit Freigabe), Merge nach Review.
 - Offen: Dev-Server-Warnung `Date.now()` bei `/protected` (AuthButton im Layout); Test besteht, Build erfolgreich.
 
 ## Erreichte Meilensteine
