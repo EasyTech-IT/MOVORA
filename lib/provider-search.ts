@@ -19,6 +19,20 @@ export type ProviderSearchResult = {
   pageCount: number;
 };
 
+type RawSearchParams = Record<string, string | string[] | undefined>;
+
+const firstValue = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);
+
+// Wiederholte Parameter (?q=a&q=b) werden auf den ersten Wert reduziert.
+export function normalizeSearchParams(raw: RawSearchParams): ProviderSearchParams {
+  return {
+    q: firstValue(raw.q),
+    verkehrsmittel: firstValue(raw.verkehrsmittel),
+    region: firstValue(raw.region),
+    seite: firstValue(raw.seite),
+  };
+}
+
 export function parsePage(value: string | undefined): number {
   const page = Number.parseInt(value ?? "", 10);
   if (!Number.isFinite(page) || page < 1) return 1;

@@ -5,7 +5,7 @@ import { getSupabase, supabaseIssueMessage } from "./supabase.js";
 // (RLS und Rollenprüfung in den RPC-Funktionen); diese Seite blendet nur Werkzeuge ein.
 let status;
 let list;
-const MODERATION_ROLES = { companies: ["admin", "super_admin", "data_operator"], reviews: ["moderator", "admin", "super_admin", "data_operator"], contributions: ["moderator", "admin", "super_admin", "data_operator"] };
+const MODERATION_ROLES = { companies: ["admin", "super_admin", "data_operator"], reviews: ["moderator", "admin", "super_admin"], contributions: ["moderator", "admin", "super_admin", "data_operator"] };
 const TYPE_LABELS = { company: "Unternehmen", route: "Linie", stop: "Haltestelle", vehicle_model: "Fahrzeugmodell", vehicle: "Fahrzeug" };
 
 function setStatus(message) {

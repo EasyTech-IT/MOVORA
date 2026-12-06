@@ -53,7 +53,9 @@ if (form && results && summary && list && status && copyButton) {
     if (start.toLocaleLowerCase("de") === ziel.toLocaleLowerCase("de")) {
       form.elements.ziel.setCustomValidity("Start und Ziel müssen sich unterscheiden.");
       form.reportValidity();
-      form.elements.ziel.addEventListener("input", () => form.elements.ziel.setCustomValidity(""), { once: true });
+      const clearZiel = () => form.elements.ziel.setCustomValidity("");
+      form.elements.ziel.addEventListener("input", clearZiel, { once: true });
+      form.elements.start.addEventListener("input", clearZiel, { once: true });
       return;
     }
 

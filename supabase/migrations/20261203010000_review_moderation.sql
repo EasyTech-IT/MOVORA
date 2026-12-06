@@ -20,7 +20,7 @@ set search_path = ''
 as $$
 begin
   if (select public.current_admin_role()) is null
-     or (select public.current_admin_role()) not in ('moderator', 'admin', 'super_admin', 'data_operator') then
+     or (select public.current_admin_role()) not in ('moderator', 'admin', 'super_admin') then
     raise exception 'Keine Berechtigung';
   end if;
   return query
@@ -47,7 +47,7 @@ declare
   v_before text;
 begin
   if (select public.current_admin_role()) is null
-     or (select public.current_admin_role()) not in ('moderator', 'admin', 'super_admin', 'data_operator') then
+     or (select public.current_admin_role()) not in ('moderator', 'admin', 'super_admin') then
     raise exception 'Keine Berechtigung';
   end if;
   if p_status not in ('published', 'rejected', 'flagged') then
@@ -57,7 +57,7 @@ begin
     raise exception 'Bitte einen Grund angeben';
   end if;
 
-  select status into v_before from public.reviews where id = p_id and status = 'pending';
+  select status into v_before from public.reviews where id = p_id and status = 'pending' for update;
   if v_before is null then
     raise exception 'Bewertung nicht gefunden oder bereits geprüft';
   end if;

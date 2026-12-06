@@ -23,7 +23,9 @@ async function start() {
     console.error("MOVORA review page is missing required elements");
     return;
   }
-  form.elements.travel_date.max = new Date().toISOString().slice(0, 10);
+  const today = new Date();
+  const pad = (value) => String(value).padStart(2, "0");
+  form.elements.travel_date.max = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
   const { client, issue } = getSupabase();
   if (!client) {
     gate.hidden = false;

@@ -1,4 +1,16 @@
+import { existsSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
+
+// Lokale Testzugangsdaten (git-ignoriert); bereits gesetzte Variablen haben Vorrang.
+if (existsSync(".env.e2e.local")) {
+  process.loadEnvFile(".env.e2e.local");
+}
+
+// Produktionsprojekt darf nie als E2E-Ziel dienen.
+const PRODUCTION_PROJECT_REF = "zbsefcdaqnpqjdciafym";
+if (process.env.E2E_SUPABASE_URL?.includes(PRODUCTION_PROJECT_REF)) {
+  throw new Error("E2E_SUPABASE_URL zeigt auf das Produktionsprojekt.");
+}
 
 // Externe Ziele müssen explizit freigegeben werden; lokale Playwright-Server
 // verwenden ausschließlich die dedizierten E2E-Supabase-Variablen.
@@ -7,9 +19,9 @@ const baseURL = externalBaseURL ?? "http://localhost:3000";
 const noEnvBaseURL = "http://localhost:3001";
 // Ohne Testprojekt zeigt ein lokaler Platzhalter ohne Dienst die Auth-Oberfläche;
 // Sitzungsprüfungen schlagen dann kontrolliert fehl und leiten zum Login um.
-const e2eSupabaseUrl = process.env.E2E_SUPABASE_URL ?? "http://127.0.0.1:54399";
+const e2eSupabaseUrl = process.env.E2E_SUPABASE_URL || "http://127.0.0.1:54399";
 const e2eSupabasePublishableKey =
-  process.env.E2E_SUPABASE_PUBLISHABLE_KEY ?? "e2e-placeholder-key";
+  process.env.E2E_SUPABASE_PUBLISHABLE_KEY || "e2e-placeholder-key";
 
 if (
   externalBaseURL &&

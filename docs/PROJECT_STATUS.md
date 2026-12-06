@@ -118,6 +118,12 @@ Das ist das dokumentierte Zielbild, **keine Aussage, dass alle Bestandteile live
 | Website-Sections werden pro Seite neu nummeriert. | Nutzerentscheidung im vorangegangenen Website-Auftrag. |
 | Keine Produktionsänderungen oder Live-Zahlungen ohne ausdrückliche Freigabe. | Projektregeln und Payment-Konzept. |
 
+## PR-Review-Korrekturen (PR #2)
+
+Alle 12 Review-Anmerkungen wurden umgesetzt: `data_operator` aus Review-Moderation entfernt (Migration und `admin.js`), `for update` in `moderate_review()`, kein nativer GET-Versand der Auth- und Reset-Formulare ohne Supabase-Konfiguration, Mobilitätsprüfung `operated + canceled <= scheduled` (Unit-Test), Sitemap nur mit vorhandenen Routen, `/#`-Anker in der Navigation, normalisierte Suchparameter, öffentliche `/robots.txt` und `/sitemap.xml`, lokalisierte Auth-E2E-Assertion, Zielfehler-Reset bei Start-Änderung, lokales Reisedatum-Maximum.
+
+Lokal bestanden: Lint, TypeScript, Unit (12/12), Static-Tests (16/16), `pages:check`, Static-Build, Next.js-Build, Playwright 20 bestanden / 1 übersprungen (Auth-Login ohne Testkonto), Static-E2E 53/53. Die Moderationsmigration ist noch auf keinem Supabase-Projekt angewendet; der Auth-Login-Test bleibt übersprungen (nicht bestanden), bis Publishable Key und Testkonto für `movora-test` lokal gesetzt sind. Der CI-Lauf für diese Korrekturen steht aus.
+
 ## Erreichte Meilensteine
 
 | Bereich / Aufgabe | Status | Nachweis und Grenze |

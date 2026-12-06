@@ -17,6 +17,8 @@ function showConfigurationIssue() {
 
 if (!client) {
   showConfigurationIssue();
+  // Ohne Handler würde der native GET-Versand E-Mail und Passwort in die URL schreiben.
+  document.querySelectorAll('[data-auth-form]').forEach((form) => form.addEventListener('submit', (event) => event.preventDefault()));
 } else {
   document.querySelector('[data-auth-form="login"]')?.addEventListener("submit", async (event) => {
     event.preventDefault();

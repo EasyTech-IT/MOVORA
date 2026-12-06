@@ -17,6 +17,7 @@ function showPasswordUpdate() {
 
 if (!client) {
   setStatus("[data-reset-status]", supabaseIssueMessage(issue));
+  for (const form of [requestForm, updateForm]) form?.addEventListener("submit", (event) => event.preventDefault());
 } else {
   const recoveryHash = new URLSearchParams(window.location.hash.slice(1)).get("type") === "recovery";
   if (recoveryHash) showPasswordUpdate();

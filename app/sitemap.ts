@@ -1,23 +1,11 @@
 import { MetadataRoute } from 'next';
+import { DEMO_PROVIDERS } from '@/lib/demo-data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://movora.de';
   const now = new Date();
 
-  const routes = [
-    '',
-    '/anbieter',
-    '/entdecken',
-    '/mobilitaet/bahn',
-    '/mobilitaet/bus',
-    '/mobilitaet/taxi',
-    '/anbieter-vergleich',
-    '/score',
-    '/bewertungen',
-    '/fuer-unternehmen',
-    '/pricing',
-    '/ueber-uns',
-  ];
+  const routes = ['', '/entdecken', ...DEMO_PROVIDERS.map((provider) => `/anbieter/${provider.slug}`)];
 
   return routes.map((route) => ({
     url: `${baseUrl}${route}`,

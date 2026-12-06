@@ -18,7 +18,7 @@ const isCount = (value: number) => Number.isInteger(value) && value >= 0;
 
 export function toOperationalMeasurements(record: MobilityDataSourceRecord): OperationalMeasurement[] {
   const { totalTripsScheduled: scheduled, totalTripsOperated: operated, tripsDelayedOver5Min: delayed, tripsCanceled: canceled } = record;
-  if (![scheduled, operated, delayed, canceled].every(isCount) || operated > scheduled || delayed > operated || canceled > scheduled) {
+  if (![scheduled, operated, delayed, canceled].every(isCount) || operated > scheduled || delayed > operated || canceled > scheduled || operated + canceled > scheduled) {
     return [];
   }
 

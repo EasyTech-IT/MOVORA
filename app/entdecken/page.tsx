@@ -2,7 +2,7 @@ import { ProviderCard } from "@/components/movora/provider-card";
 import { SiteFooter } from "@/components/movora/site-footer";
 import { SiteHeader } from "@/components/movora/site-header";
 import { Button } from "@/components/ui/button";
-import { getFilterOptions, searchProviders, type ProviderSearchParams } from "@/lib/provider-search";
+import { getFilterOptions, normalizeSearchParams, searchProviders, type ProviderSearchParams } from "@/lib/provider-search";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -24,7 +24,7 @@ function buildHref(params: ProviderSearchParams, page: number) {
   return suffix ? `/entdecken?${suffix}` : "/entdecken";
 }
 
-export default function EntdeckenPage({ searchParams }: { searchParams: Promise<ProviderSearchParams> }) {
+export default function EntdeckenPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   return (
     <>
       <SiteHeader />
@@ -42,8 +42,8 @@ export default function EntdeckenPage({ searchParams }: { searchParams: Promise<
   );
 }
 
-async function SearchResults({ searchParams }: { searchParams: Promise<ProviderSearchParams> }) {
-  const params = await searchParams;
+async function SearchResults({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const params = normalizeSearchParams(await searchParams);
   const result = searchProviders(params);
   const { transports, regions } = getFilterOptions();
   const q = params.q?.slice(0, 100) ?? "";

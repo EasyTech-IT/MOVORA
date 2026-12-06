@@ -16,7 +16,7 @@ test.describe("Öffentliche Seiten", () => {
     for (const id of ["suche", "anbieter", "score", "bewertungen", "betrieb", "karte", "unternehmen"]) {
       await expect(page.locator(`section#${id}`)).toBeVisible();
     }
-    await expect(page.getByRole("link", { name: "Für Unternehmen" }).first()).toHaveAttribute("href", "#unternehmen");
+    await expect(page.getByRole("link", { name: "Für Unternehmen" }).first()).toHaveAttribute("href", "/#unternehmen");
   });
 
   test("Suche filtert nur Demo-Anbieter", async ({ page }) => {

@@ -24,6 +24,6 @@ test.describe("Gültige Session", () => {
     await page.goto("/protected");
 
     await expect(page).toHaveURL(/\/protected$/);
-    await expect(page.getByText("Your user details")).toBeVisible();
+    await expect(page.getByText("Deine Kontodaten")).toBeVisible();
   });
 });

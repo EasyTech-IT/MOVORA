@@ -7,9 +7,9 @@ import { hasEnvVars } from "@/lib/utils";
 const NAV_ITEMS = [
   { href: "/", label: "Startseite" },
   { href: "/entdecken", label: "Entdecken" },
-  { href: "#anbieter", label: "Anbieter" },
-  { href: "#bewertungen", label: "Bewertungen" },
-  { href: "#unternehmen", label: "Für Unternehmen" },
+  { href: "/#anbieter", label: "Anbieter" },
+  { href: "/#bewertungen", label: "Bewertungen" },
+  { href: "/#unternehmen", label: "Für Unternehmen" },
 ];
 
 export function SiteHeader() {
