@@ -35,7 +35,7 @@ function mockSupabase(page, { companyRows = [company], snapshots = [], reviews =
     if (url.pathname.endsWith("/rest/v1/routes")) return json([{ slug: "synthetische-linie-1", line_number: "T1", long_name: "Testlinie", status: "active" }]);
     if (url.pathname.endsWith("/rest/v1/company_fleets")) return json([{ vehicle_category: "tram", propulsion: "electric_overhead", vehicle_count: 12, wheelchair_accessible_count: 12, as_of: "2026-10-01", vehicle_models: null }]);
     if (url.pathname.endsWith("/rest/v1/score_snapshots")) return json(snapshots);
-    if (url.pathname.endsWith("/rest/v1/reviews")) return json(reviews);
+    if (url.pathname.endsWith("/rest/v1/public_reviews")) return json(reviews);
     if (url.pathname.endsWith("/rest/v1/source_records")) return json([{ original_url: "https://example.org/", valid_from: "2026-11-24", last_seen_at: "2026-11-24T10:00:00Z", data_sources: { name: "Synthetische Testquelle" } }]);
     if (url.pathname.endsWith("/rpc/public_change_log")) return json([{ action: "set_company_publication", created_at: "2026-11-20T10:00:00Z" }]);
     return json([]);
@@ -80,7 +80,7 @@ test("company reviews show empty state, then reviews without averages below five
   await expect(page.locator("#main").getByRole("link", { name: "Bewertung schreiben" })).toHaveAttribute("href", `../../bewertungen/schreiben/?anbieter=${company.id}`);
 
   await page.unrouteAll();
-  const review = { title: "Synthetische Testbewertung", comment: "Nur ein Testtext ohne echte Fahrt.", rating_punctuality: 4, rating_service: 3, rating_cleanliness: 5, rating_value: 2, travel_date: "2026-11-20", review_replies: [] };
+  const review = { title: "Synthetische Testbewertung", comment: "Nur ein Testtext ohne echte Fahrt.", rating_punctuality: 4, rating_service: 3, rating_cleanliness: 5, rating_value: 2, travel_date: "2026-11-20", reply_text: null };
   await mockSupabase(page, { reviews: [review, review] });
   await page.goto(`/anbieter/profil/?slug=${company.slug}`);
   await expect(page.getByText("Erst 2 Bewertungen.")).toBeVisible();
