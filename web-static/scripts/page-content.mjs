@@ -871,6 +871,7 @@ export const pages = [
   },
   {
     path: "anmelden/",
+    noindex: true,
     description: "Bei MOVORA anmelden: als Nutzerin, Nutzer oder als Unternehmen.",
     sections: [
       { type: "hero", badge: "Anmeldung", title: "Wie möchtest du MOVORA nutzen?", lead: "Nutzer und Unternehmen verwenden dieselbe sichere Anmeldung, erhalten aber unterschiedliche Rechte. Ein Unternehmensprofil wird erst nach einer Prüfung freigeschaltet." },
@@ -889,6 +890,7 @@ export const pages = [
   },
   {
     path: "registrieren/",
+    noindex: true,
     description: "Ein MOVORA-Konto erstellen.",
     sections: [
       { type: "hero", badge: "Konto", title: "Bei MOVORA registrieren", lead: "Erstelle dein Konto mit deiner E-Mail-Adresse und bestätige anschließend deine Adresse. So kannst du später Fahrten bewerten und Anbieter merken.", image: img.review, bubbles: [{ icon: "mail", title: "E-Mail bestätigen", text: "Ein Klick genügt" }, { icon: "lock", title: "Sicher", text: "Passwort verschlüsselt" }], actions: [{ label: "Zur Registrierung", href: "login.html#registrieren" }, { label: "Anmelden", href: "login.html" }] },
