@@ -64,7 +64,7 @@ const assignRoles = () =>
   });
 
 async function createReview(label: string): Promise<string> {
-  const res = await rest("reviews", {
+  const res = await rest("reviews?select=id", {
     method: "POST",
     headers: { ...userHeaders("normal"), prefer: "return=representation" },
     body: JSON.stringify({
@@ -162,10 +162,11 @@ test.describe("Review-Moderation und Rollenrechte (Testprojekt)", () => {
 
   test("Unveröffentlichte Bewertungen sind für Unberechtigte nicht sichtbar", async () => {
     const query = `reviews?id=eq.${hiddenId}&select=id,status`;
-    for (const headers of [anonHeaders(), userHeaders("data_operator"), userHeaders("moderator"), userHeaders("admin")]) {
+    for (const headers of [userHeaders("data_operator"), userHeaders("moderator"), userHeaders("admin")]) {
       const res = await rest(query, { headers });
       expect(await res.json()).toEqual([]);
     }
+    expect(await (await rest(`public_reviews?id=eq.${hiddenId}&select=id`, { headers: anonHeaders() })).json()).toEqual([]);
     const owner = await rest(query, { headers: userHeaders("normal") });
     expect(await owner.json()).toHaveLength(1);
 
@@ -181,7 +182,7 @@ test.describe("Review-Moderation und Rollenrechte (Testprojekt)", () => {
   test("Moderator gibt frei, die Bewertung wird öffentlich", async () => {
     expect((await moderate("moderator", approveId, "published", "E2E Freigabe")).status).toBe(204);
     expect(await reviewStatus(approveId)).toBe("published");
-    const pub = await rest(`reviews?id=eq.${approveId}&select=id`, { headers: anonHeaders() });
+    const pub = await rest(`public_reviews?id=eq.${approveId}&select=id`, { headers: anonHeaders() });
     expect(await pub.json()).toHaveLength(1);
     expect((await moderate("moderator", approveId, "rejected", "E2E Zweitentscheidung")).ok).toBe(false);
   });
@@ -189,8 +190,41 @@ test.describe("Review-Moderation und Rollenrechte (Testprojekt)", () => {
   test("Admin lehnt ab, Bewertung bleibt unveröffentlicht", async () => {
     expect((await moderate("admin", rejectId, "rejected", "E2E Ablehnung")).status).toBe(204);
     expect(await reviewStatus(rejectId)).toBe("rejected");
-    const pub = await rest(`reviews?id=eq.${rejectId}&select=id`, { headers: anonHeaders() });
+    const pub = await rest(`public_reviews?id=eq.${rejectId}&select=id`, { headers: anonHeaders() });
     expect(await pub.json()).toEqual([]);
+  });
+
+  test("Öffentliche Sicht enthält keine Autoren-ID und keine Tabellenrechte für anon", async () => {
+    const view = await rest(`public_reviews?id=eq.${approveId}&select=*`, { headers: anonHeaders() });
+    const [row] = await view.json();
+    expect(row.title).toContain("E2E-DATEN");
+    expect(Object.keys(row)).not.toEqual(expect.arrayContaining(["user_id"]));
+    expect(Object.keys(row)).not.toEqual(expect.arrayContaining(["status"]));
+
+    const viaUserId = await rest("public_reviews?select=user_id&limit=1", { headers: anonHeaders() });
+    expect(viaUserId.ok).toBe(false);
+    expect((await rest("reviews?select=id&limit=1", { headers: anonHeaders() })).ok).toBe(false);
+  });
+
+  test("Angemeldete Nutzer lesen user_id nicht und ändern keine fremden Bewertungen", async () => {
+    expect((await rest(`reviews?id=eq.${approveId}&select=user_id`, { headers: userHeaders("data_operator") })).ok).toBe(false);
+    expect((await rest(`reviews?id=eq.${approveId}&select=user_id`, { headers: userHeaders("normal") })).ok).toBe(false);
+    const own = await rest(`reviews?id=eq.${approveId}&select=id,title,status`, { headers: userHeaders("normal") });
+    expect(await own.json()).toHaveLength(1);
+
+    const foreign = await rest(`reviews?id=eq.${hiddenId}`, {
+      method: "PATCH",
+      headers: { ...userHeaders("data_operator"), prefer: "return=representation" },
+      body: JSON.stringify({ title: "Manipuliert" }),
+    });
+    if (foreign.ok) expect(await foreign.json()).toEqual([]);
+    const status = await rest(`reviews?id=eq.${hiddenId}`, {
+      method: "PATCH",
+      headers: { ...userHeaders("normal"), prefer: "return=representation" },
+      body: JSON.stringify({ status: "published" }),
+    });
+    expect(status.ok).toBe(false);
+    expect(await reviewStatus(hiddenId)).toBe("pending");
   });
 
   test("Audit-Einträge enthalten Akteur sowie vorherigen und neuen Status", async () => {

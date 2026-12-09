@@ -154,7 +154,7 @@ function reviewsSection(company, reviews) {
     h("h4", { text: review.title }),
     h("p", { text: review.comment }),
     h("p", { className: "mv-connection-note", text: CRITERIA.map(([key, label]) => `${label} ${review[key]}/5`).join(" · ") }),
-    review.review_replies?.[0] ? h("p", { className: "mv-connection-note", text: `Antwort des Unternehmens: ${review.review_replies[0].reply_text}` }) : null,
+    review.reply_text ? h("p", { className: "mv-connection-note", text: `Antwort des Unternehmens: ${review.reply_text}` }) : null,
   ]))));
   return section("Fahrgastbewertungen", [summary, list, h("div", { className: "mv-actions" }, writeLink)]);
 }
@@ -189,7 +189,7 @@ async function loadCompany(client, slug) {
     client.from("score_snapshots").select("overall_score,operational_score,community_score,data_status,coverage,review_count,independent_sources,computed_at,period_start,period_end,category:scoring_categories(mode:transport_modes(label_de))").eq("target_type", "company").eq("target_id", company.id).order("computed_at", { ascending: false }).limit(6),
     client.from("source_records").select("original_url,valid_from,last_seen_at,data_sources(name)").eq("entity_type", "company").eq("entity_id", company.id),
     client.rpc("public_change_log", { p_company_id: company.id }),
-    client.from("reviews").select("title,comment,rating_punctuality,rating_service,rating_cleanliness,rating_value,travel_date,review_replies(reply_text)").eq("company_id", company.id).eq("status", "published").order("created_at", { ascending: false }).limit(50),
+    client.from("public_reviews").select("title,comment,rating_punctuality,rating_service,rating_cleanliness,rating_value,travel_date,reply_text").eq("company_id", company.id).order("created_at", { ascending: false }).limit(50),
   ]);
   return { data: { company, parent: parent.data, children: children.data ?? [], routes: routes.data ?? [], fleets: fleets.data ?? [], snapshots: snapshots.data ?? [], sources: sources.data ?? [], history: history.data ?? [], reviews: reviews.data ?? [] } };
 }
