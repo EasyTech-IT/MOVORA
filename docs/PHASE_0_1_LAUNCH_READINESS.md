@@ -1,10 +1,8 @@
 # Phase 0/1: Launch-Readiness-Bericht
 
-Stand: Basis `origin/main` (`0bb4858`). Alle Angaben stammen aus Tests und lesenden Abfragen. Production wurde nicht verändert.
+Stand: 2026-12-09, nach dem Merge der PRs #4 bis #9 auf `main` (`b084391`) und der Production-Migration. Die Abschnitte 1 und 2 beschreiben den tatsächlichen Stand nach diesen Schritten, die Abschnitte 3 bis 6 den Stand der Untersuchung.
 
 ## 1. Branches und Pull Requests
-
-Die PRs wurden danach vom Betreiber erstellt (siehe Nummern unten); nichts wurde gemergt.
 
 | PR | Branch | Inhalt | Tests |
 | --- | --- | --- | --- |
@@ -15,33 +13,37 @@ Die PRs wurden danach vom Betreiber erstellt (siehe Nummern unten); nichts wurde
 | E | `docs/web-static-legal-drafts` | Datenschutz-Entwurf (Hosting, Bewertungen, Rechte), Impressum-Platzhalter, `docs/LEGAL_INPUTS_NEEDED.md` | Node-Tests 16/16, Build ok |
 | Bericht | `docs/phase-0-1-launch-readiness` | dieses Dokument | nur Doku |
 
-PR-Nummern: A = #5, B = #6, C = #7, D = #8, E = #9, Bericht = #10; #4 ist die SEO-Korrektur und blieb unberührt.
+PR-Nummern: SEO = #4, A = #5, B = #6, C = #7, D = #8, E = #9, Bericht = #10.
 
-Ergebnis des PR-Audits (Stand 2026-12-09):
+Tatsächlicher Ablauf (2026-12-09):
 
-- Die CI von #5 ist grün. Die Jobs von #6, #7, #8 und #9 sind rot, bei #10 war der Lauf zum Prüfzeitpunkt noch nicht abgeschlossen. Der einzige Fehler ist `tests/e2e/moderation.spec.ts` ("Rollen gehören ausschließlich den Testkonten"): `createReview` bekommt 403. Ursache: Die E2E-Tests laufen gegen das gemeinsame Testprojekt `movora-test`, dort ist die Migration aus PR A bereits angewendet (`user_id` nicht mehr lesbar). Die Test-Version auf `main` fügt Bewertungen mit `return=representation` ein, was alle Spalten inkl. `user_id` zurückgibt. Betroffen ist jeder Branch ohne die Testanpassung aus PR A, auch `main`. Es ist kein Fehler der Änderungen in B bis E.
-- Lösung: PR A zuerst mergen. Danach die übrigen Branches mit `main` aktualisieren und die CI erneut laufen lassen.
-- Konflikt: #7 (C) kollidiert mit #4 in `web-static/account.html`, `login.html` und `reset-password.html` (Head-Block: Icon-Links gegen `noindex`-Zeile). Auflösung: beide behalten. Wurde in einer Simulation geprüft: alle sieben PRs nacheinander (#4, #5, #6, #7 mit Auflösung, #8, #9, #10) ergeben 24/24 Node-Tests, erfolgreichen Build, 53 E2E-Tests und keinen Diff beim erneuten Generieren der Seiten.
-- Empfohlene Reihenfolge: #4, #5 (A), #6 (B), #7 (C, vorher `main` einmergen und die drei Dateien auflösen), #8 (D), #9 (E), #10. Nach jedem Merge die offenen Branches aktualisieren und die CI abwarten.
-- Hinweis zu A: Mit dem Merge wird das Frontend ausgeliefert, das `public_reviews` liest. Production hat die View noch nicht. Die Migration sollte deshalb unmittelbar nach dem Merge angewendet werden, und zwar nach `20261203010000` bis `20261203060000`, die Production nach den Anon-Abfragen nicht vollständig hat.
-- Hinweis zu E: Der Datenschutztext sagt, Bewertungen seien ohne Konto-Kennung öffentlich sichtbar. Das stimmt in Production erst nach der Migration aus A. E daher erst nach A live nehmen.
-- Hinweis zu B: Auf Vercel-Previews kann die CSP das Vercel-Kommentarskript (`vercel.live`) blockieren. Das betrifft nur Previews, nicht die Website.
+1. #4 gemergt (`66262fd`), Production zeigt `noindex` auf Login, Konto, Passwort-Reset und UI-Kit, `robots.txt` sperrt nichts mehr.
+2. Production-Migrationen angewendet (Abschnitt 2), danach #5 gemergt (`04a036b`). Die CI auf `main` ist seitdem grün.
+3. #6 (`794f170`), #7 (`6b05ef4`), #8 und #9 (`b084391`) gemergt, jeweils nach Update mit `main` und grüner CI. Bei #7 wurden die Konflikte in `account.html`, `login.html` und `reset-password.html` so gelöst, dass Icon-/Manifest-Links und die `noindex`-Zeile erhalten bleiben.
+4. Zwischenfall: Die CI von #6 bis #10 war rot, weil die E2E-Tests gegen das gemeinsame Testprojekt `movora-test` laufen, auf dem die Migration aus A schon lag. Die Testversion auf `main` fügte Bewertungen mit `return=representation` ein (liefert `user_id`), das ergab 403. Mit dem Merge von #5 (angepasster Test) behoben.
+5. Hinweis zu B: Auf Vercel-Previews kann die CSP das Vercel-Kommentarskript (`vercel.live`) blockieren. Das betrifft nur Previews.
 
-## 2. Produktionsschema (nur lesend, anonymer Schlüssel)
+## 2. Produktionsschema und Migrationen
 
-Methode: HTTP-Abfragen mit dem öffentlichen Publishable Key aus dem Live-Bundle. Kein Datenbankzugriff, daher keine Migrationsliste aus `schema_migrations`. Anon-Sicht belegt nur Existenz und Rechte.
+Methode: Die Migrationshistorie (`supabase_migrations.schema_migrations`) und Rechte wurden mit der Supabase CLI (`db query --remote`, zunächst `--read-only`) gelesen. Keine Daten wurden verändert oder gelöscht.
 
-| Objekt | Production (anon) | Folgerung |
-| --- | --- | --- |
-| `companies`, `routes`, `stops`, `data_sources`, `source_records`, `transport_modes` | 200 | Migrationen bis `20261125050000` wirken angewendet |
-| RPC `route_geometry` | liefert Haltestellenfolge | `20261125040000` angewendet |
-| `user_roles`, `audit_log`, `contributions`, `departure_observations`, `review_replies` | 401 für anon | kein anon-Recht (erwartet) |
-| `reviews` | 42501 permission denied | `20261203050000` (SELECT-Grant) **nicht** angewendet; Anbieterprofil zeigt Fehler beim Laden der Bewertungen |
-| `public_reviews` | 404 | `20261204000000` **nicht** angewendet |
-| RPC `suspend_unverified_punctuality` | nicht gefunden | `20261203040000` nicht angewendet oder nicht exponiert |
-| RPC `list_pending_reviews` | 401 | Funktion vorhanden, anon ohne Recht |
+Stand vorher: Production hatte 14 Migrationen bis `20261203040000`. Es fehlten `20261203050000`, `20261203060000` und `20261204000000`. Die Tabelle `reviews` hatte 0 Zeilen, RLS war aktiv, API-Rollen hatten keine Tabellenrechte. Die Funktionen `current_admin_role`, `write_audit_entry`, `review_contribution`, `moderate_review` und `list_pending_reviews` waren vorhanden, damit waren alle Voraussetzungen erfüllt.
 
-Nicht belegbar ohne Zugriff: ob `20261203010000` bis `20261203060000` einzeln angewendet sind, Policies im Detail, Trigger. Voraussetzung für die Production-Migration: Abgleich über `supabase db diff` oder `list_migrations` mit Freigabe.
+Angewendet (je einzeln, in dieser Reihenfolge, danach in `schema_migrations` eingetragen):
+
+| Migration | Wirkung |
+| --- | --- |
+| `20261203050000_reviews_api_grants` | Tabellenrechte für `reviews` (Insert/Update nur auf Spalten ohne Status) |
+| `20261203060000_audit_log_read_grant` | Select auf `audit_log` für `authenticated` (Policy begrenzt auf Admins) |
+| `20261204000000_reviews_public_view` | View `public_reviews` ohne `user_id`, Spaltenrechte statt Tabellen-Select, `review_contribution` mit `for update` |
+
+Prüfung nach der Migration (Production):
+
+- `public_reviews` für anon: 200, `user_id` existiert nicht (42703). `reviews`, `audit_log`, `review_replies` für anon: 401 (permission denied).
+- `authenticated`: kein Select auf `reviews.user_id`; Insert auf `user_id` erlaubt (RLS-Check), kein Insert und Update auf `status`.
+- Die Policy `Review replies are viewable by everyone` (`using (true)`) bleibt unverändert. `anon` hat kein Tabellenrecht auf `review_replies`, `authenticated` ebenfalls nicht (dort wurde nichts vergeben).
+
+Offen: Ein End-to-End-Test mit echtem Production-Konto (Review schreiben, moderieren) wurde nicht durchgeführt, um keine Nutzerdaten anzulegen.
 
 ## 3. GitHub Pages
 
@@ -81,21 +83,21 @@ Empfehlung: **A jetzt** für den Web-MVP, Zahlungen und Webhooks als Supabase Ed
 
 | Entscheidung | Empfehlung | Warum | Freigabe nötig? |
 | --- | --- | --- | --- |
-| PR #4 und PR B bis E mergen | Reihenfolge: #4, #5 (A), #6, #7, #8, #9, #10; nach jedem Merge Branches aktualisieren | A zuerst wegen der Testdatenbank, #7 hat Konflikt mit #4 | Ja (Merge) |
-| Migration `20261204000000` auf Production | Direkt nach Merge von A, vorher `20261203010000` bis `20261203060000` abgleichen und anwenden | Frontend liest dann `public_reviews`; ohne Vorgängermigrationen fehlen Schreibrechte | Ja (Production-Migration) |
-| Schema-Abgleich Production | Mit Zugriff auf Migrationsliste durchführen | Anon-Sicht reicht nicht | Ja (Zugriff) |
+| PRs #4 bis #9 mergen | Erledigt (siehe Abschnitt 1) | | Erteilt |
+| Production-Migrationen `20261203050000` bis `20261204000000` | Erledigt (siehe Abschnitt 2) | | Erteilt |
+| Schema-Abgleich Production | Migrationshistorie gelesen; ein vollständiger Schema-Diff (Funktionen, Trigger, Policies) steht noch aus | Historie belegt keine manuellen Abweichungen | Nein (lesend) |
 | GitHub Pages | Abschalten | Veraltete Darstellung, doppelte Domain | Ja |
 | Architektur | Option A, Zahlung separat | Geringstes Risiko | Ja |
 | Rechtstexte | Juristisch prüfen, Angaben aus `LEGAL_INPUTS_NEEDED.md` liefern | Pflicht vor Start | Ja (Inhalte) |
 | SMTP und E-Mail-Dienst | Eigene Absenderdomain, SPF/DKIM/DMARC, transaktional getrennt von Marketing | Zustellbarkeit | Ja |
 | Marketing-E-Mails | Nur mit Double-Opt-in | Einwilligung | Ja |
-| Vercel-Header live prüfen | Nach Merge von PR B auf Production-Preview testen | Preview ist geschützt | Nein |
+| Vercel-Header live prüfen | Erledigt: CSP, HSTS, `X-Frame-Options`, `nosniff`, Referrer- und Permissions-Policy sind auf Production aktiv | | Nein |
 | `.gitattributes` und `.taste-skill/` ignorieren | Kleiner Hygiene-PR | Verhindert CRLF-Fehler | Ja (Commit) |
 
 ## 8. Offene Risiken
 
-1. Production-Bewertungen auf Anbieterprofilen fehlerhaft, solange `reviews` nicht lesbar ist.
-2. Production-Migrationsstand unvollständig belegt.
-3. Rechtstexte unvollständig, Start nicht zulässig.
-4. Kein Monitoring, kein Production-Login-Test.
-5. Zahlung nicht produktiv.
+1. Rechtstexte unvollständig (Platzhalter, siehe `docs/LEGAL_INPUTS_NEEDED.md`), Start nicht zulässig.
+2. Kein Monitoring, kein Production-Login-Test mit echtem Konto, Bewertungen nicht mit einem echten Konto auf Production getestet (0 Bewertungen vorhanden).
+3. Zahlung nicht produktiv.
+4. GitHub Pages weiterhin aktiv.
+5. Policy `Review replies are viewable by everyone` ist `using (true)`; wirksam geschützt nur durch fehlende Tabellenrechte. Bei einer späteren Vergabe von `select` auf `review_replies` muss eine View ohne `user_id` genutzt werden.
