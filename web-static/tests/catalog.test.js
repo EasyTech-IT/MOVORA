@@ -99,8 +99,21 @@ test("generated internal links point to existing pages", async () => {
 });
 
 test("admin and private preview pages are excluded from search engines", () => {
-  for (const page of pages.filter((candidate) => /^(admin|dashboard|profil|favoriten|meine-bewertungen|unternehmen\/dashboard)\b/.test(candidate.path))) {
+  for (const page of pages.filter((candidate) => /^(admin|dashboard|profil|favoriten|meine-bewertungen|unternehmen\/dashboard|anmelden|registrieren)\b/.test(candidate.path))) {
     assert.match(renderPage(page), /<meta name="robots" content="noindex, nofollow" \/>/, page.path);
+  }
+});
+
+test("hand-written auth pages are noindex and robots.txt does not block noindex pages", async () => {
+  for (const file of ["../login.html", "../account.html", "../reset-password.html", "../login/index.html"]) {
+    const html = await readFile(new URL(file, import.meta.url), "utf8");
+    assert.match(html, /<meta name="robots" content="noindex, nofollow" \/>/, file);
+  }
+  const robots = await readFile(new URL("../public/robots.txt", import.meta.url), "utf8");
+  assert.doesNotMatch(robots, /^Disallow:\s*\S/m);
+  const sitemap = await readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8");
+  for (const page of pages.filter((candidate) => candidate.noindex)) {
+    assert.ok(!sitemap.includes(`/${page.path}</loc>`), `${page.path} must not be in the sitemap`);
   }
 });
 

@@ -1,17 +1,7 @@
 User-agent: *
 Allow: /
-Disallow: /admin/
-Disallow: /dashboard/
-Disallow: /favoriten/
-Disallow: /meine-bewertungen/
-Disallow: /profil/
-Disallow: /unternehmen/dashboard/
-Disallow: /ui-kit/
-Disallow: /login/
-Disallow: /login.html
-Disallow: /anmelden/
-Disallow: /registrieren/
-Disallow: /account.html
-Disallow: /reset-password.html
+
+# Nicht indexierbare Seiten tragen <meta name="robots" content="noindex, nofollow">.
+# Sie dürfen hier nicht gesperrt werden, sonst können Crawler das noindex nicht lesen.
 
 Sitemap: https://movora-lilac.vercel.app/sitemap.xml
