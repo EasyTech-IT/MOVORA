@@ -24,6 +24,17 @@ export default defineConfig(({ mode }) => {
 
   return {
     base: "./",
+    plugins: [
+      {
+        // 404.html wird auf beliebiger Pfadtiefe ausgeliefert, daher absolute statt relative Asset-Pfade.
+        name: "absolute-404-assets",
+        enforce: "post",
+        transformIndexHtml: {
+          order: "post",
+          handler: (html, context) => (context.filename?.endsWith("404.html") ? html.replace(/(href|src)="(?:\.\/|(?:\.\.\/)+)/g, '$1="/') : html),
+        },
+      },
+    ],
     css: {
       postcss: { plugins: [] },
     },

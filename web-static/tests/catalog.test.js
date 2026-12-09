@@ -93,7 +93,8 @@ test("generated internal links point to existing pages", async () => {
   for (const page of pages) {
     for (const [, target] of renderPage(page).matchAll(/href="((?:\.\.\/)+)([^"#?]*)/g).map((match) => [match[1], match[2]])) {
       if (!target || target.startsWith("src/")) continue;
-      assert.ok(known.has(target) || ["account.html", "reset-password.html", "login.html"].includes(target), `${page.path} links to unknown page ${target}`);
+      const publicAssets = ["favicon.ico", "icon-192.png", "apple-touch-icon.png", "manifest.webmanifest"];
+      assert.ok(known.has(target) || publicAssets.includes(target) || ["account.html", "reset-password.html", "login.html"].includes(target), `${page.path} links to unknown page ${target}`);
     }
   }
 });

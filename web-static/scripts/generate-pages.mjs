@@ -336,7 +336,7 @@ export function renderPage(page) {
 <html lang="de" data-type="software">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+${ICON_LINKS}    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="page-type" content="software" />
     <meta name="theme-color" content="#f7f8fa" />
 ${page.noindex ? '    <meta name="robots" content="noindex, nofollow" />\n' : ""}    <meta name="description" content="${esc(page.description)}" />
@@ -361,6 +361,12 @@ ${page.noindex ? '    <meta name="robots" content="noindex, nofollow" />\n' : ""
 `;
   return html.replace(/(href|src)="~\//g, `$1="${rootPath}/`);
 }
+
+const ICON_LINKS = `    <link rel="icon" href="~/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" href="~/icon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="~/apple-touch-icon.png" />
+    <link rel="manifest" href="~/manifest.webmanifest" />
+`;
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const check = process.argv.includes("--check");
