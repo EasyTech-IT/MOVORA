@@ -4,7 +4,7 @@ Stand: Basis `origin/main` (`0bb4858`). Alle Angaben stammen aus Tests und lesen
 
 ## 1. Branches und Pull Requests
 
-Es wurde bewusst kein PR automatisch erstellt und nichts gemergt. Compare-Links: `https://github.com/EasyTech-IT/MOVORA/pull/new/<branch>`.
+Die PRs wurden danach vom Betreiber erstellt (siehe Nummern unten); nichts wurde gemergt.
 
 | PR | Branch | Inhalt | Tests |
 | --- | --- | --- | --- |
@@ -15,7 +15,17 @@ Es wurde bewusst kein PR automatisch erstellt und nichts gemergt. Compare-Links:
 | E | `docs/web-static-legal-drafts` | Datenschutz-Entwurf (Hosting, Bewertungen, Rechte), Impressum-Platzhalter, `docs/LEGAL_INPUTS_NEEDED.md` | Node-Tests 16/16, Build ok |
 | Bericht | `docs/phase-0-1-launch-readiness` | dieses Dokument | nur Doku |
 
-Bestehende PR #4 (`fix/web-static-seo-noindex`) bleibt unberührt. Die CI der neuen Branches lief noch nicht, solange kein PR existiert. PR C, D und E ändern generierte Seiten und können mit PR #4 Merge-Konflikte in `generate-pages.mjs` und `page-content.mjs` haben. Empfohlene Reihenfolge: PR #4, dann B, C, D, E, zuletzt A zusammen mit der Production-Migration.
+PR-Nummern: A = #5, B = #6, C = #7, D = #8, E = #9, Bericht = #10; #4 ist die SEO-Korrektur und blieb unberührt.
+
+Ergebnis des PR-Audits (Stand 2026-12-09):
+
+- Die CI von #5 ist grün. Die Jobs von #6, #7, #8 und #9 sind rot, bei #10 war der Lauf zum Prüfzeitpunkt noch nicht abgeschlossen. Der einzige Fehler ist `tests/e2e/moderation.spec.ts` ("Rollen gehören ausschließlich den Testkonten"): `createReview` bekommt 403. Ursache: Die E2E-Tests laufen gegen das gemeinsame Testprojekt `movora-test`, dort ist die Migration aus PR A bereits angewendet (`user_id` nicht mehr lesbar). Die Test-Version auf `main` fügt Bewertungen mit `return=representation` ein, was alle Spalten inkl. `user_id` zurückgibt. Betroffen ist jeder Branch ohne die Testanpassung aus PR A, auch `main`. Es ist kein Fehler der Änderungen in B bis E.
+- Lösung: PR A zuerst mergen. Danach die übrigen Branches mit `main` aktualisieren und die CI erneut laufen lassen.
+- Konflikt: #7 (C) kollidiert mit #4 in `web-static/account.html`, `login.html` und `reset-password.html` (Head-Block: Icon-Links gegen `noindex`-Zeile). Auflösung: beide behalten. Wurde in einer Simulation geprüft: alle sieben PRs nacheinander (#4, #5, #6, #7 mit Auflösung, #8, #9, #10) ergeben 24/24 Node-Tests, erfolgreichen Build, 53 E2E-Tests und keinen Diff beim erneuten Generieren der Seiten.
+- Empfohlene Reihenfolge: #4, #5 (A), #6 (B), #7 (C, vorher `main` einmergen und die drei Dateien auflösen), #8 (D), #9 (E), #10. Nach jedem Merge die offenen Branches aktualisieren und die CI abwarten.
+- Hinweis zu A: Mit dem Merge wird das Frontend ausgeliefert, das `public_reviews` liest. Production hat die View noch nicht. Die Migration sollte deshalb unmittelbar nach dem Merge angewendet werden, und zwar nach `20261203010000` bis `20261203060000`, die Production nach den Anon-Abfragen nicht vollständig hat.
+- Hinweis zu E: Der Datenschutztext sagt, Bewertungen seien ohne Konto-Kennung öffentlich sichtbar. Das stimmt in Production erst nach der Migration aus A. E daher erst nach A live nehmen.
+- Hinweis zu B: Auf Vercel-Previews kann die CSP das Vercel-Kommentarskript (`vercel.live`) blockieren. Das betrifft nur Previews, nicht die Website.
 
 ## 2. Produktionsschema (nur lesend, anonymer Schlüssel)
 
@@ -71,8 +81,8 @@ Empfehlung: **A jetzt** für den Web-MVP, Zahlungen und Webhooks als Supabase Ed
 
 | Entscheidung | Empfehlung | Warum | Freigabe nötig? |
 | --- | --- | --- | --- |
-| PR #4 und PR B bis E mergen | Reihenfolge wie oben, nach grüner CI | Konflikte in generierten Seiten vermeiden | Ja (Merge) |
-| Migration `20261204000000` auf Production | Erst nach Schema-Abgleich, davor `20261203050000` nicht allein anwenden | Sonst liest `reviews` nicht oder legt `user_id` offen | Ja (Production-Migration) |
+| PR #4 und PR B bis E mergen | Reihenfolge: #4, #5 (A), #6, #7, #8, #9, #10; nach jedem Merge Branches aktualisieren | A zuerst wegen der Testdatenbank, #7 hat Konflikt mit #4 | Ja (Merge) |
+| Migration `20261204000000` auf Production | Direkt nach Merge von A, vorher `20261203010000` bis `20261203060000` abgleichen und anwenden | Frontend liest dann `public_reviews`; ohne Vorgängermigrationen fehlen Schreibrechte | Ja (Production-Migration) |
 | Schema-Abgleich Production | Mit Zugriff auf Migrationsliste durchführen | Anon-Sicht reicht nicht | Ja (Zugriff) |
 | GitHub Pages | Abschalten | Veraltete Darstellung, doppelte Domain | Ja |
 | Architektur | Option A, Zahlung separat | Geringstes Risiko | Ja |
