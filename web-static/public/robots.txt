@@ -2,6 +2,6 @@ User-agent: *
 Allow: /
 
 # Nicht indexierbare Seiten tragen <meta name="robots" content="noindex, nofollow">.
-# Sie dürfen hier nicht gesperrt werden, sonst können Crawler das noindex nicht lesen.
+# Sie duerfen hier nicht gesperrt werden, sonst koennen Crawler das noindex nicht lesen.
 
 Sitemap: https://movora-lilac.vercel.app/sitemap.xml

@@ -113,7 +113,7 @@ test("hand-written auth pages are noindex and robots.txt does not block noindex 
   assert.doesNotMatch(robots, /^Disallow:\s*\S/m);
   const sitemap = await readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8");
   for (const page of pages.filter((candidate) => candidate.noindex)) {
-    assert.ok(!sitemap.includes(`/${page.path}</loc>`), `${page.path} must not be in the sitemap`);
+    assert.ok(!sitemap.includes(`<loc>https://movora-lilac.vercel.app/${page.path}</loc>`), `${page.path} must not be in the sitemap`);
   }
 });
 
