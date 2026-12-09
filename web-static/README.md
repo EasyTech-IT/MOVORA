@@ -30,6 +30,14 @@ Profile templates load published records from Supabase via `?slug=` (company, li
 (`src/contribute.js`); `admin/anbieter/` and `admin/bewertungen/` show moderation queues only to roles
 granted in the database (`src/admin.js`). Permissions are enforced by RLS and database functions.
 
+### Security headers
+
+`vercel.json` sets the response headers for every path: a CSP limited to own scripts, styles, images
+and fonts plus `https://*.supabase.co` for API calls, `nosniff`, `X-Frame-Options`/`frame-ancestors`,
+`Referrer-Policy`, `Permissions-Policy` and HSTS. Adding a third-party script, font or embed requires
+extending the CSP in this file. `tests/headers.test.js` guards the baseline. Vercel applies the file
+because `web-static` is the project's Root Directory.
+
 ### Connection search (phase 1)
 
 `verbindungen/` links to official journey planners listed in `src/connection-providers.js`; MOVORA

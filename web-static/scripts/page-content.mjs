@@ -394,14 +394,14 @@ export const pages = [
     path: "linien/",
     description: "Linien und Strecken bei MOVORA: Linienprofile, Haltestellen, Streckenkarten und Fahrten.",
     sections: [
-      { type: "hero", badge: "Linien & Strecken", title: "Linien und Strecken verstehen", lead: "Eine Linie ist ein eigenes Mobilitätsobjekt: mit Betreiber, Haltestellen, Fahrplan und Qualität. MOVORA zeigt nur, was durch Daten belegt ist.", image: img.regional, bubbles: [{ icon: "route", title: "Linienverlauf", text: "Nur aus Geodaten" }, { icon: "clock", title: "Fahrplan", text: "Planmäßig oder Echtzeit, immer gekennzeichnet" }], actions: [{ label: "Linienprofil ansehen", href: "linien/profil/" }, { label: "Haltestellen", href: "linien/haltestellen/" }] },
+      { type: "hero", badge: "Linien & Strecken", title: "Linien und Strecken verstehen", lead: "Eine Linie ist ein eigenes Mobilitätsobjekt: mit Betreiber, Haltestellen, Fahrplan und Qualität. MOVORA zeigt nur, was durch Daten belegt ist.", image: img.regional, bubbles: [{ icon: "route", title: "Linienverlauf", text: "Nur aus Geodaten" }, { icon: "clock", title: "Fahrplan", text: "Planmäßig oder Echtzeit, immer gekennzeichnet" }], actions: [{ label: "Linienprofil ansehen", href: "linien/profil/" }, { label: "Linien über Anbieter finden", href: "anbieter/" }, { label: "Haltestellen", href: "linien/haltestellen/" }] },
       { type: "cards", eyebrow: "Ordnung", title: "Unternehmen, Linie, Fahrt und Fahrzeug", text: "Diese Ebenen werden nie vermischt. Eine Unternehmensbewertung ist keine Linienbewertung.", cols: 4, items: [
         { icon: "building", title: "Unternehmen", text: "Betreibt Linien und besitzt Fahrzeuge.", href: "anbieter/", linkLabel: "Zu den Anbietern" },
         { icon: "route", title: "Linie", text: "Regelmäßiges Angebot, zum Beispiel eine S-Bahn- oder Buslinie.", href: "linien/profil/", linkLabel: "Linienprofil" },
         { icon: "calendar", title: "Fahrt", text: "Eine konkrete Durchführung zu einer bestimmten Zeit.", href: "linien/fahrt/", linkLabel: "Fahrt-Ansicht" },
         { icon: "bus", title: "Fahrzeug", text: "Modell oder konkretes Fahrzeug mit Kennung.", href: "fahrzeuge/", linkLabel: "Zu den Fahrzeugen" },
       ] },
-      { type: "table", tone: "blue", eyebrow: "Kennzeichnung", title: "Welche Art von Daten du siehst", text: "Jede Zeit- und Statusangabe trägt eine dieser Kennzeichnungen.", caption: "Datenarten bei Fahrplan- und Statusangaben", head: ["Kennzeichnung", "Bedeutung", "Aktueller Stand"], rows: [["Planmäßig", "Aus dem veröffentlichten Soll-Fahrplan", "In Vorbereitung"], ["Echtzeit", "Aus einer angebundenen Echtzeitquelle", "Nicht angebunden"], ["Historisch", "Gemessene Werte vergangener Fahrten", "Keine Daten"], ["Veraltet", "Daten älter als das festgelegte Intervall", "—"]] },
+      { type: "table", tone: "blue", eyebrow: "Kennzeichnung", title: "Welche Art von Daten du siehst", text: "Jede Zeit- und Statusangabe trägt eine dieser Kennzeichnungen.", caption: "Datenarten bei Fahrplan- und Statusangaben", head: ["Kennzeichnung", "Bedeutung", "Aktueller Stand"], rows: [["Planmäßig", "Aus dem veröffentlichten Soll-Fahrplan", "Linien, Haltestellen und Verläufe aus DELFI importiert"], ["Echtzeit", "Aus einer angebundenen Echtzeitquelle", "Nicht angebunden"], ["Historisch", "Gemessene Werte vergangener Fahrten", "Keine Daten"], ["Veraltet", "Daten älter als das festgelegte Intervall", "—"]] },
       { type: "cards", eyebrow: "Bereiche", title: "Was es zu Linien geben wird", items: [
         { icon: "file", title: "Linienprofile", text: "Betreiber, Verbund, Haltestellenfolge, Takt und Qualität.", href: "linien/profil/" },
         { icon: "pin", title: "Haltestellen", text: "Position, angefahrene Linien, Ausstattung und Barrierefreiheit.", href: "linien/haltestellen/" },
@@ -446,7 +446,7 @@ export const pages = [
     description: "Streckenkarten bei MOVORA: Linienverläufe und Haltestellen auf der Karte, wenn Geodaten vorliegen.",
     sections: [
       { type: "hero", badge: "Streckenkarte", title: "Linien auf der Karte", lead: "Die Streckenkarte soll Linienverläufe, Haltestellen sowie Start und Ziel zeigen. Sie wird nur aus geprüften Geodaten gezeichnet." },
-      { type: "map", title: "Karte", text: "Noch sind keine Linienverläufe importiert." },
+      { type: "map", title: "Karte", text: "Eine gemeinsame Streckenkarte ist noch nicht verfügbar. Den Verlauf einer einzelnen Linie zeigt ihr Linienprofil, sofern Geodaten aus dem DELFI-Fahrplan vorliegen." },
       { type: "cards", tone: "blue", eyebrow: "Funktionen", title: "Was die Karte zeigen soll", items: [
         { icon: "route", badge: "Geplant", title: "Linienverläufe", text: "Aus den Geometrien der Fahrplandaten, nicht aus Vermutungen." },
         { icon: "pin", badge: "Geplant", title: "Haltestellen", text: "Markiert, mit Start und Ziel hervorgehoben." },
@@ -666,8 +666,8 @@ export const pages = [
     path: "score/datenquellen/",
     description: "Datenquellen des MOVORA Score mit Herkunft, Lizenzstatus und Anbindungsstatus.",
     sections: [
-      { type: "hero", badge: "Datenquellen", title: "Woher die Daten kommen", lead: "Jede Quelle wird mit Herkunft, Adresse, Lizenzstatus, Erhebungszeitpunkt und Aktualisierungsintervall dokumentiert. Bisher ist keine Quelle produktiv angebunden.", image: img.team, bubbles: [{ icon: "database", title: "Offizielle Quellen", text: "Bevorzugt" }, { icon: "lock", title: "Rechtmäßig", text: "Keine Scraper" }] },
-      { type: "table", title: "Geplante Quellen", text: "Lizenzen werden vor jeder Anbindung geprüft und dokumentiert.", caption: "Übersicht der geplanten Datenquellen", head: ["Quelle", "Inhalt", "Adresse", "Lizenz", "Status"], rows: sourceRows },
+      { type: "hero", badge: "Datenquellen", title: "Woher die Daten kommen", lead: "Jede Quelle wird mit Herkunft, Adresse, Lizenzstatus, Erhebungszeitpunkt und Aktualisierungsintervall dokumentiert. Aktuell ist der DELFI-Soll-Fahrplan angebunden, weitere Quellen sind in Vorbereitung.", image: img.team, bubbles: [{ icon: "database", title: "Offizielle Quellen", text: "Bevorzugt" }, { icon: "lock", title: "Rechtmäßig", text: "Keine Scraper" }] },
+      { type: "table", title: "Quellen und Status", text: "Lizenzen werden vor jeder Anbindung geprüft und dokumentiert.", caption: "Übersicht der Datenquellen und ihres Anbindungsstatus", head: ["Quelle", "Inhalt", "Adresse", "Lizenz", "Status"], rows: sourceRows },
       { type: "cards", tone: "sand", eyebrow: "Regeln", title: "Was MOVORA nicht tut", items: [
         { icon: "lock", title: "Kein unzulässiges Scraping", text: "Daten werden nur über erlaubte Schnittstellen und Downloads bezogen." },
         { icon: "shield", title: "Keine Umgehung", text: "Zugangsbeschränkungen, Captchas und Rate Limits werden respektiert." },
@@ -846,7 +846,7 @@ export const pages = [
     sections: [
       { type: "hero", badge: "FAQ", title: "Häufige Fragen", lead: "Antworten zu MOVORA, zum Score, zu Bewertungen, zum Konto und für Unternehmen." },
       { type: "faq", eyebrow: "Allgemein", title: "Über MOVORA", items: [["Was ist MOVORA?", "Eine Plattform, die Mobilitätsanbieter in Deutschland nachvollziehbar bewerten und vergleichbar machen soll."], ["Ist MOVORA kostenlos?", "Für Fahrgäste ist die Nutzung kostenlos geplant."], ["Warum sehe ich kaum Scores?", "Scores erscheinen erst mit ausreichender Datenbasis. Bis dahin steht dort „Nicht genug Daten“."]] },
-      { type: "faq", tone: "blue", eyebrow: "Score", title: "Score und Daten", items: [["Woher kommen die Daten?", "Aus offiziellen Quellen wie DELFI, Mobilithek und GTFS-Daten sowie aus geprüften Bewertungen."], ["Ist die Gewichtung fest?", "Nein. Sie ist konfigurierbar und noch nicht freigegeben."], ["Was bedeutet Konfidenz?", "Wie belastbar die Datenbasis ist. Sie sagt nichts über die Qualität eines Unternehmens."]] },
+      { type: "faq", tone: "blue", eyebrow: "Score", title: "Score und Daten", items: [["Woher kommen die Daten?", "Aktuell aus dem DELFI-Soll-Fahrplan (CC BY 4.0). Weitere Quellen wie Mobilithek sind in Vorbereitung. Bewertungen erscheinen erst nach Prüfung."], ["Ist die Gewichtung fest?", "Nein. Sie ist konfigurierbar und noch nicht freigegeben."], ["Was bedeutet Konfidenz?", "Wie belastbar die Datenbasis ist. Sie sagt nichts über die Qualität eines Unternehmens."]] },
       { type: "faq", eyebrow: "Bewertungen", title: "Bewertungen und Konto", items: [["Wie bewerte ich eine Fahrt?", "Mit einem Konto über „Bewertung schreiben“, sobald die Funktion freigeschaltet ist."], ["Wird mein Name angezeigt?", "Nein. Bewertungen werden pseudonymisiert veröffentlicht."], ["Kann ich mein Konto löschen?", "Ja. Die Löschung wird in den Kontoeinstellungen möglich sein."]] },
       { type: "faq", tone: "sand", eyebrow: "Unternehmen", title: "Für Unternehmen", items: [["Können Unternehmen Bewertungen löschen?", "Nein. Sie können antworten oder eine erneute Prüfung anregen."], ["Kann man einen besseren Score kaufen?", "Nein. Bezahlte Leistungen haben keinen Einfluss auf Scores oder Platzierungen."]] },
       { type: "cta", title: "Keine Antwort gefunden?", text: "Schreib uns. Wir ergänzen die FAQ regelmäßig.", actions: [{ label: "Kontakt", href: "ueber-uns/kontakt/" }, { label: "Über MOVORA", href: "ueber-uns/" }] },
@@ -871,6 +871,7 @@ export const pages = [
   },
   {
     path: "anmelden/",
+    noindex: true,
     description: "Bei MOVORA anmelden: als Nutzerin, Nutzer oder als Unternehmen.",
     sections: [
       { type: "hero", badge: "Anmeldung", title: "Wie möchtest du MOVORA nutzen?", lead: "Nutzer und Unternehmen verwenden dieselbe sichere Anmeldung, erhalten aber unterschiedliche Rechte. Ein Unternehmensprofil wird erst nach einer Prüfung freigeschaltet." },
@@ -889,6 +890,7 @@ export const pages = [
   },
   {
     path: "registrieren/",
+    noindex: true,
     description: "Ein MOVORA-Konto erstellen.",
     sections: [
       { type: "hero", badge: "Konto", title: "Bei MOVORA registrieren", lead: "Erstelle dein Konto mit deiner E-Mail-Adresse und bestätige anschließend deine Adresse. So kannst du später Fahrten bewerten und Anbieter merken.", image: img.review, bubbles: [{ icon: "mail", title: "E-Mail bestätigen", text: "Ein Klick genügt" }, { icon: "lock", title: "Sicher", text: "Passwort verschlüsselt" }], actions: [{ label: "Zur Registrierung", href: "login.html#registrieren" }, { label: "Anmelden", href: "login.html" }] },
@@ -1046,7 +1048,7 @@ export const pages = [
     description: "Impressum von MOVORA.",
     sections: [
       { type: "hero", badge: "Entwurf", badgeTone: "neutral", title: "Impressum", lead: "Diese Seite ist eine Vorschau. Die rechtlich geprüften Anbieterangaben werden vor einer Veröffentlichung ergänzt." },
-      { type: "prose", title: "Angaben", html: '<h2>Anbieter</h2><p><span class="mv-placeholder">Name und Anschrift werden ergänzt.</span></p><h2>Kontakt</h2><p><span class="mv-placeholder">Kontaktangaben werden ergänzt.</span></p><h2>Verantwortlich für den Inhalt</h2><p><span class="mv-placeholder">Angabe wird ergänzt.</span></p>' },
+      { type: "prose", title: "Angaben", html: '<h2>Anbieter</h2><p><span class="mv-placeholder">Name, Rechtsform und ladungsfähige Anschrift werden ergänzt.</span></p><h2>Kontakt</h2><p><span class="mv-placeholder">E-Mail-Adresse und weitere Kontaktangaben werden ergänzt.</span></p><h2>Register und Steuer</h2><p><span class="mv-placeholder">Handelsregister, Registernummer und Umsatzsteuer-ID, falls vorhanden.</span></p><h2>Verantwortlich für den Inhalt</h2><p><span class="mv-placeholder">Name und Anschrift werden ergänzt.</span></p>' },
       { type: "related", title: "Weiter", links: [["rechtliches/", "Rechtliches"], ["datenschutz/", "Datenschutz"]] },
     ],
   },
@@ -1060,7 +1062,7 @@ export const pages = [
         { icon: "file", title: "Lokale Schriften", text: "Schriften und Bilder werden von MOVORA selbst ausgeliefert." },
         { icon: "lock", title: "Anmeldung", text: "Konten werden über Supabase Auth verwaltet." },
       ] },
-      { type: "prose", tone: "gray", title: "Verarbeitung im Detail", html: '<h2>Konto und Anmeldung</h2><p>Für ein Konto werden E-Mail-Adresse und Passwort über Supabase Auth verarbeitet. Die Sitzung wird im Speicher deines Browsers abgelegt.</p><h2>Anbieterverzeichnis</h2><p>Das Verzeichnis lädt öffentliche Unternehmensdaten aus der MOVORA-Datenbank. Dabei werden keine personenbezogenen Daten von dir übertragen.</p><h2>Verantwortliche Stelle</h2><p><span class="mv-placeholder">Angaben werden ergänzt.</span></p>' },
+      { type: "prose", tone: "gray", title: "Verarbeitung im Detail", html: '<h2>Konto und Anmeldung</h2><p>Für ein Konto werden E-Mail-Adresse und Passwort über Supabase Auth verarbeitet. Die Sitzung wird im Speicher deines Browsers abgelegt.</p><h2>Anbieterverzeichnis</h2><p>Das Verzeichnis lädt öffentliche Unternehmensdaten aus der MOVORA-Datenbank. Dabei werden keine personenbezogenen Daten von dir übertragen.</p><h2>Hosting</h2><p>Die Website wird bei Vercel gehostet. Beim Aufruf verarbeitet der Hoster technisch notwendige Verbindungsdaten wie die IP-Adresse in Server-Logs. <span class="mv-placeholder">Auftragsverarbeitung, Serverstandort und Drittlandübermittlung sind rechtlich zu prüfen.</span></p><h2>Bewertungen</h2><p>Wenn du eine Bewertung abgibst, wird sie mit deinem Konto verknüpft und vor der Veröffentlichung geprüft. Öffentlich sichtbar ist sie ohne Angabe deiner Konto-Kennung. <span class="mv-placeholder">Speicherdauer und Löschkonzept werden ergänzt.</span></p><h2>Verantwortliche Stelle</h2><p><span class="mv-placeholder">Name, Anschrift und Kontakt der verantwortlichen Stelle werden ergänzt.</span></p><h2>Deine Rechte</h2><p><span class="mv-placeholder">Auskunft, Berichtigung, Löschung, Widerspruch und Beschwerde bei der Aufsichtsbehörde: Text wird rechtlich geprüft ergänzt.</span></p>' },
       { type: "related", title: "Weiter", links: [["cookies/", "Cookies"], ["impressum/", "Impressum"], ["ueber-uns/kontakt/", "Kontakt"]] },
     ],
   },
