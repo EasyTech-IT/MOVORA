@@ -1045,7 +1045,7 @@ export const pages = [
   },
   {
     path: "impressum/",
-    description: "Impressum von MOVORA.",
+    description: "Impressum von MOVORA: Diese Seite ist eine Vorschau. Die rechtlich geprüften Anbieterangaben werden vor der Veröffentlichung ergänzt.",
     sections: [
       { type: "hero", badge: "Entwurf", badgeTone: "neutral", title: "Impressum", lead: "Diese Seite ist eine Vorschau. Die rechtlich geprüften Anbieterangaben werden vor einer Veröffentlichung ergänzt." },
       { type: "prose", title: "Angaben", html: '<h2>Anbieter</h2><p><span class="mv-placeholder">Name, Rechtsform und ladungsfähige Anschrift werden ergänzt.</span></p><h2>Kontakt</h2><p><span class="mv-placeholder">E-Mail-Adresse und weitere Kontaktangaben werden ergänzt.</span></p><h2>Register und Steuer</h2><p><span class="mv-placeholder">Handelsregister, Registernummer und Umsatzsteuer-ID, falls vorhanden.</span></p><h2>Verantwortlich für den Inhalt</h2><p><span class="mv-placeholder">Name und Anschrift werden ergänzt.</span></p>' },
@@ -1054,7 +1054,7 @@ export const pages = [
   },
   {
     path: "datenschutz/",
-    description: "Datenschutzhinweise von MOVORA.",
+    description: "Datenschutzhinweise von MOVORA: Überblick, welche Daten die Website technisch verarbeitet. Der rechtlich geprüfte Volltext folgt vor der Veröffentlichung.",
     sections: [
       { type: "hero", badge: "Entwurf", badgeTone: "neutral", title: "Datenschutz", lead: "Ein Überblick, welche Daten die Website technisch verarbeitet. Der vollständige, rechtlich geprüfte Text folgt vor der Veröffentlichung." },
       { type: "cards", title: "Auf einen Blick", items: [
@@ -1068,7 +1068,7 @@ export const pages = [
   },
   {
     path: "agb/",
-    description: "Allgemeine Geschäftsbedingungen von MOVORA.",
+    description: "Allgemeine Geschäftsbedingungen von MOVORA: Die geplanten Grundsätze der Nutzung. Die rechtlich geprüfte Fassung folgt vor der Veröffentlichung.",
     sections: [
       { type: "hero", badge: "Entwurf", badgeTone: "neutral", title: "Allgemeine Geschäftsbedingungen", lead: "Die Nutzungsbedingungen werden vor einer Veröffentlichung rechtlich geprüft und ergänzt. Die folgenden Punkte beschreiben die geplanten Grundsätze." },
       { type: "prose", title: "Geplante Grundsätze", html: "<h2>Bewertungen</h2><p>Bewertungen müssen auf eigenen Erfahrungen beruhen, sachlich sein und dürfen keine Personen namentlich nennen.</p><h2>Unternehmen</h2><p>Bezahlte Leistungen haben keinen Einfluss auf Scores, Platzierungen oder die Veröffentlichung von Bewertungen.</p><h2>Verfügbarkeit</h2><p>Funktionen, die als Vorschau gekennzeichnet sind, stehen noch nicht zur Verfügung.</p>" },

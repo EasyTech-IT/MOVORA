@@ -59,7 +59,7 @@ test("every static page uses the shared navigation and footer mounts", async () 
     assert.match(html, /name="page-type" content="software"/, page);
     assert.match(html, /<html lang="de" data-type="software">/, page);
     assert.match(html, /<h1[\s>]|data-page="(?:login|account)"/, page);
-    assert.doesNotMatch(html, /\b(?:href|src)=["']https?:\/\//i, page);
+    assert.doesNotMatch(html.replace(/<link rel="canonical" href="[^"]+" \/>|<meta property="og:(?:url|image)" content="[^"]+" \/>|<script type="application\/ld\+json">.*?<\/script>/g, ""), /\b(?:href|src)=["']https?:\/\//i, page);
   }
 });
 
@@ -102,6 +102,54 @@ test("generated internal links point to existing pages", async () => {
 test("admin and private preview pages are excluded from search engines", () => {
   for (const page of pages.filter((candidate) => /^(admin|dashboard|profil|favoriten|meine-bewertungen|unternehmen\/dashboard|anmelden|registrieren)\b/.test(candidate.path))) {
     assert.match(renderPage(page), /<meta name="robots" content="noindex, nofollow" \/>/, page.path);
+  }
+});
+
+const SITE = "https://movora-lilac.vercel.app";
+const PROFILE_CANONICALS = { "anbieter/profil/": "anbieter/", "linien/profil/": "linien/", "fahrzeuge/profil/": "fahrzeuge/" };
+
+test("every sitemap URL has exactly one clean canonical and complete Open Graph data", async () => {
+  const sitemap = await readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8");
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  assert.equal(urls.length, 46);
+  for (const url of urls) {
+    const path = url.slice(SITE.length + 1);
+    const file = path === "" ? "../index.html" : `../${path}index.html`;
+    const html = await readFile(new URL(file, import.meta.url), "utf8");
+    const canonicals = [...html.matchAll(/<link rel="canonical" href="([^"]+)" \/>/g)].map((match) => match[1]);
+    assert.deepEqual(canonicals, [`${SITE}/${PROFILE_CANONICALS[path] ?? path}`], url);
+    assert.doesNotMatch(canonicals[0], /[?#]/, url);
+    assert.ok(urls.includes(canonicals[0]), `${url}: canonical must be a sitemap URL`);
+    for (const property of ["og:title", "og:description", "og:type", "og:url", "og:site_name", "og:locale", "og:image"]) {
+      assert.match(html, new RegExp(`<meta property="${property}" content="[^"]+" />`), `${url} ${property}`);
+    }
+    assert.match(html, /<meta property="og:locale" content="de_DE" \/>/, url);
+    assert.match(html, /<meta name="twitter:card" content="summary_large_image" \/>/, url);
+    assert.ok(html.includes(`<meta property="og:image" content="${SITE}/og-default.png" />`), url);
+  }
+});
+
+test("noindex pages carry no canonical", async () => {
+  for (const page of pages.filter((candidate) => candidate.noindex)) {
+    assert.doesNotMatch(renderPage(page), /rel="canonical"/, page.path);
+  }
+});
+
+test("home page JSON-LD is valid and limited to known facts", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)];
+  assert.equal(blocks.length, 1);
+  const data = JSON.parse(blocks[0][1]);
+  const types = data["@graph"].map((node) => node["@type"]).sort();
+  assert.deepEqual(types, ["Organization", "WebSite"]);
+  assert.ok(!blocks[0][1].includes("SearchAction"));
+  assert.deepEqual(Object.keys(data["@graph"].find((node) => node["@type"] === "Organization")).sort(), ["@type", "logo", "name", "url"]);
+});
+
+test("legal page descriptions are 120 to 160 characters", () => {
+  for (const path of ["impressum/", "datenschutz/", "agb/"]) {
+    const { description } = pages.find((page) => page.path === path);
+    assert.ok(description.length >= 120 && description.length <= 160, `${path}: ${description.length}`);
   }
 });
 
