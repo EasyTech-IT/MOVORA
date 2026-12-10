@@ -83,3 +83,38 @@ Lösungsvorschlag: Dem Hauptcontainer der Profilseiten eine Mindesthöhe geben, 
 - Screenreader-Test, Zoom auf 400 %, Windows-Kontrastmodus, `prefers-reduced-motion` (nur im CSS vorhanden).
 - Interaktions-Metriken (INP) und Felddaten. Es gibt kein Monitoring.
 - Login- und Kontoseiten, Admin-Bereich, übrige Seiten der Sitemap.
+
+## Messwerte nachher (Production, Commit `d744f10`)
+
+Gleiche Methode, gleiche Profile, 3 Läufe, Median. Gemessen nach dem Production-Deploy des Fix-Branches `fix/perf-a11y-quick-wins`.
+
+| Profil | Seite | LCP vorher → nachher | CLS vorher → nachher | Übertragen vorher → nachher |
+| --- | --- | --- | --- | --- |
+| mobil | `/` | 4040 → 2956 ms | 0 → 0 | 1064,6 → 312,9 KB |
+| Desktop | `/` | 232 → 200 ms | 0,1307 → 0,0031 | 1064,7 → 267,9 KB |
+| mobil | `/anbieter/` | 2080 → 1724 ms | – → 0,0069 | – → 373,0 KB |
+| Desktop | `/anbieter/` | 192 → 200 ms | 0,1141 → 0,0029 | – → 351,1 KB |
+| mobil | `/linien/` | 2868 → 2060 ms | – → 0 | – → 396,6 KB |
+| Desktop | `/linien/` | 176 → 204 ms | 0,3099 → 0,154 | – → 357,3 KB |
+| mobil | `/fahrzeuge/` | 2000 → 1612 ms | – → 0 | – → 256,5 KB |
+| Desktop | `/fahrzeuge/` | 156 → 184 ms | 0,1141 → 0,003 | – → 230,9 KB |
+| mobil | Profil (`?slug=demo`) | 2624 → 2596 ms | 0,491 → 0 | – → 337,8 KB |
+| Desktop | Profil (`?slug=demo`) | 384 → 320 ms | 0,4423 → 0 | – → 298,3 KB |
+| mobil | `/impressum/` | 1236 → 1336 ms | – → 0 | – → 220,7 KB |
+| Desktop | `/impressum/` | 140 → 120 ms | 0,1141 → 0,002 | – → 220,5 KB |
+
+Lesehinweise: Die Desktop-LCP-Werte liegen bei 120 bis 320 ms im Rauschbereich der Messung. Die Abweichungen nach oben und unten sind keine belastbare Änderung. Bei `/` mobil streuen die Einzelwerte (5152/2084/2956 ms), der Median ist daher nur eine Orientierung. Bei `/impressum/` mobil streuen die Einzelwerte (1336/1668/1328 ms); der Unterschied zu vorher (1236 ms) liegt im Messrauschen und wird nicht als Änderung gewertet.
+
+### Status der Befunde
+
+| Befund | Status | Beleg |
+| --- | --- | --- |
+| H1 Markenbilder zu groß | behoben | Übertragung auf `/` 1064,6 → 312,9 KB (mobil) |
+| H2 LCP-Heldenbild mobil | teilweise behoben | Mobil wird `…-1200.webp` statt 1440 px geladen. `/` mobil 4040 → 2956 ms, Streuung hoch |
+| H3 CLS durch leeren Header | behoben | CLS auf allen Seiten ≤ 0,007, außer `/linien/` Desktop |
+| H4 CLS auf Profilseiten | behoben | 0,491 → 0 (mobil), 0,4423 → 0 (Desktop) |
+| M1 `.text-link` unter 24 px | behoben | Elemente unter 24 px auf `/`: 3 → 0 |
+| M2 Tap-Ziele unter 44 px | offen | bewusst nicht Teil der Fixes |
+| M3 Anbieterverzeichnis in der Tab-Folge | offen | Inhaltsentscheidung |
+
+Offen aus der Nachmessung: `/linien/` Desktop hat weiter CLS 0,154 (vorher 0,3099). Die Ursache wurde nicht untersucht. Kontrast, Labels und Alt-Texte blieben auf allen zwölf Messungen ohne Verstoß.
