@@ -46,6 +46,13 @@ test("text links meet the 24 px WCAG 2.5.8 target size", () => {
   assert.match(readFileSync(file("src/styles.css"), "utf8"), /\.text-link \{[^}]*min-height: 24px/);
 });
 
+test("the body font falls back to a metric-adjusted face to avoid a text reflow on font swap", () => {
+  const css = readFileSync(file("src/site.css"), "utf8");
+  assert.match(css, /@font-face \{ font-family: "Montserrat Fallback"; src: local\("Arial"\); size-adjust: /);
+  assert.match(css, /font-family: "Montserrat Variable", "Montserrat", "Montserrat Fallback"/);
+  assert.match(readFileSync(file("src/ui-kit.css"), "utf8"), /font-family: "Montserrat Variable", "Montserrat", "Montserrat Fallback"/);
+});
+
 test("every srcset candidate points to an existing image", () => {
   let checked = 0;
   for (const page of htmlFiles(webRoot)) {
