@@ -616,6 +616,7 @@ input {
 
 .text-link {
   display: inline-block;
+  min-height: 24px;
   margin-top: 12px;
   color: var(--movora-teal-dark);
   font-size: 14px;

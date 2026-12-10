@@ -28,6 +28,11 @@ body { background: var(--kit-paper); color: var(--kit-ink); font-family: "Montse
 /* SECTION 1 START: Startseite - gemeinsamer Header und Menü */
 /* Top bar with site search */
 [data-site-header] { display: contents; }
+/* Platz für den per JS eingefügten Header reservieren, damit der Inhalt nicht springt. */
+[data-site-header]:empty { display: block; min-height: 145px; }
+@media (min-width: 768px) and (max-width: 991.98px) { [data-site-header]:empty { min-height: 209px; } }
+@media (min-width: 1200px) and (max-width: 1399.98px) { [data-site-header]:empty { min-height: 147px; } }
+@media (min-width: 1400px) { [data-site-header]:empty { min-height: 211px; } }
 .mv-topbar { position: relative; z-index: 1010; border-bottom: 1px solid var(--kit-line); background: var(--kit-white); }
 .mv-topbar-inner { display: flex; flex-wrap: wrap; min-height: 64px; align-items: center; gap: 20px; padding-block: 8px; }
 .mv-topbar-note { display: flex; align-items: center; gap: 8px; margin: 0 auto 0 0; color: var(--kit-muted); font-size: 0.8125rem; font-weight: 600; }
@@ -135,6 +140,8 @@ body { background: var(--kit-paper); color: var(--kit-ink); font-family: "Montse
 /* Page building blocks */
 .mv-page { padding-bottom: 24px; }
 .mv-breadcrumbs { padding-top: 8px; }
+/* Profilseiten laden ihren Inhalt asynchron; die Mindesthöhe verhindert, dass der Footer springt. */
+body[data-entity] #main > .container { min-height: 70vh; }
 .mv-breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; color: var(--kit-muted); font-size: 0.8125rem; }
 .mv-breadcrumbs li + li::before { margin-right: 4px; content: "/"; }
 .mv-breadcrumbs a { color: var(--kit-muted); font-weight: 600; }
