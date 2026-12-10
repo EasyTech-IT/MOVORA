@@ -31,6 +31,21 @@ test("the footer logo is lazy loaded", () => {
   assert.match(readFileSync(file("src/footer.js"), "utf8"), /movora-primary-480[^>]*loading="lazy"/);
 });
 
+test("the empty header placeholder reserves its height at every breakpoint", () => {
+  const css = readFileSync(file("src/site.css"), "utf8");
+  for (const height of [145, 147, 209, 211]) {
+    assert.match(css, new RegExp(`\\[data-site-header\\]:empty \\{[^}]*min-height: ${height}px`));
+  }
+});
+
+test("profile pages keep a minimum content height while loading", () => {
+  assert.match(readFileSync(file("src/site.css"), "utf8"), /body\[data-entity\] #main > \.container \{ min-height: 70vh/);
+});
+
+test("text links meet the 24 px WCAG 2.5.8 target size", () => {
+  assert.match(readFileSync(file("src/styles.css"), "utf8"), /\.text-link \{[^}]*min-height: 24px/);
+});
+
 test("every srcset candidate points to an existing image", () => {
   let checked = 0;
   for (const page of htmlFiles(webRoot)) {
