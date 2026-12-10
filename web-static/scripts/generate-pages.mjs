@@ -1,5 +1,6 @@
 // Generates the static content pages from scripts/page-content.mjs.
 // Usage: node scripts/generate-pages.mjs [--check]
+import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -27,8 +28,14 @@ function actions(list = []) {
 
 function visual(image, bubbles = [], eager = false) {
   const positions = ["top", "bottom"];
+  const fullWidth = image.width ?? 1536;
+  const small = image.src.replace(/\.webp$/, "-800.webp");
+  const medium = image.src.replace(/\.webp$/, "-1200.webp");
+  const srcset = existsSync(resolve(root, "public/images", small)) && existsSync(resolve(root, "public/images", medium))
+    ? ` srcset="~/images/${small} 800w, ~/images/${medium} 1200w, ~/images/${image.src} ${fullWidth}w" sizes="(min-width: 992px) 50vw, 100vw"`
+    : "";
   return `<div class="kit-template-visual mv-visual">
-          <img src="~/images/${image.src}" alt="${esc(image.alt)}" width="${image.width ?? 1536}" height="${image.height ?? 1024}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} />
+          <img src="~/images/${image.src}"${srcset} alt="${esc(image.alt)}" width="${fullWidth}" height="${image.height ?? 1024}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} />
           ${image.ai ? '<span class="mv-ai-tag">KI-Bild</span>' : ""}
           ${bubbles
             .slice(0, 2)
@@ -379,7 +386,9 @@ ${seoHead(page, entry, `${page.documentTitle ?? entry.title} – MOVORA`)}  </he
   </body>
 </html>
 `;
-  return html.replace(/(href|src)="~\//g, `$1="${rootPath}/`);
+  return html
+    .replace(/(href|src)="~\//g, `$1="${rootPath}/`)
+    .replace(/srcset="([^"]*)"/g, (_, value) => `srcset="${value.replaceAll("~/", `${rootPath}/`)}"`);
 }
 
 const ICON_LINKS = `    <link rel="icon" href="~/favicon.ico" sizes="48x48" />
