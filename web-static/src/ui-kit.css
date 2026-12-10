@@ -33,7 +33,7 @@
 .ui-kit {
   background: var(--kit-paper);
   color: var(--kit-ink);
-  font-family: "Montserrat Variable", "Montserrat", sans-serif;
+  font-family: "Montserrat Variable", "Montserrat", "Montserrat Fallback", sans-serif;
   font-size: 1rem;
   overflow-wrap: anywhere;
 }

@@ -15,13 +15,15 @@
   --bs-body-color: var(--kit-ink);
   --bs-link-color: var(--kit-action);
   --bs-link-hover-color: var(--kit-action-hover);
-  --bs-font-sans-serif: "Montserrat Variable", "Montserrat", system-ui, sans-serif;
+  --bs-font-sans-serif: "Montserrat Variable", "Montserrat", "Montserrat Fallback", system-ui, sans-serif;
   --mv-glass-shadow: 0 10px 30px rgb(23 23 23 / 10%), 0 0 0 1px rgb(23 23 23 / 4%);
   --mv-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 html { scroll-padding-top: 104px; }
-body { background: var(--kit-paper); color: var(--kit-ink); font-family: "Montserrat Variable", "Montserrat", system-ui, sans-serif; font-size: 1rem; -webkit-font-smoothing: antialiased; }
+/* Fallback mit Montserrat-Metriken (gemessen: Breite ca. 112 % von Arial), damit der Schriftwechsel keinen Umbruch verschiebt. */
+@font-face { font-family: "Montserrat Fallback"; src: local("Arial"); size-adjust: 112%; ascent-override: 86.4%; descent-override: 22.4%; line-gap-override: 0%; }
+body { background: var(--kit-paper); color: var(--kit-ink); font-family: "Montserrat Variable", "Montserrat", "Montserrat Fallback", system-ui, sans-serif; font-size: 1rem; -webkit-font-smoothing: antialiased; }
 .btn { border-radius: var(--kit-radius-pill); font-size: 0.9375rem; }
 .skip-link { background: var(--kit-action); }
 
