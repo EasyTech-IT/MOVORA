@@ -26,7 +26,7 @@ export const headerMarkup = (root) => `
   <header class="site-header">
     <nav class="container mv-nav" aria-label="Hauptnavigation">
       <a class="mv-island mv-island-brand" href="${root}/index.html" aria-label="MOVORA Startseite">
-        <img src="${root}/brand/movora-wordmark.webp" width="1474" height="228" alt="" />
+        <img src="${root}/brand/movora-wordmark-320.webp" width="320" height="49" alt="" />
       </a>
       <button class="mv-island mv-menu-button" type="button" data-bs-toggle="collapse" data-bs-target="#movora-navigation" aria-controls="movora-navigation" aria-expanded="false" aria-label="Menü öffnen">
         ${icon("menu")}<span aria-hidden="true">Menü</span>

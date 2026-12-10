@@ -13,7 +13,7 @@ export const footerMarkup = (root) => `
     <div class="container">
       <div class="mv-footer-card">
         <div class="mv-footer-intro">
-          <img src="${root}/brand/movora-primary.webp" width="1510" height="378" alt="MOVORA – Mobilitätsqualität bewerten und vergleichen" />
+          <img src="${root}/brand/movora-primary-480.webp" width="480" height="120" loading="lazy" decoding="async" alt="MOVORA – Mobilitätsqualität bewerten und vergleichen" />
           <p>Mobilitätsqualität in Deutschland verständlich, nachvollziehbar und unabhängig eingeordnet.</p>
           <ul class="mv-footer-principles">
             <li>${icon("check")}Keine erfundenen Scores</li>
