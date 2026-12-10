@@ -34,8 +34,9 @@ test("the footer logo is lazy loaded", () => {
 test("the empty header placeholder reserves its height at every breakpoint", () => {
   const css = readFileSync(file("src/site.css"), "utf8");
   for (const height of [145, 147, 209, 211]) {
-    assert.match(css, new RegExp(`\\[data-site-header\\]:empty \\{[^}]*min-height: ${height}px`));
+    assert.match(css, new RegExp(`--mv-header-h: ${height}px`));
   }
+  assert.match(css, /\[data-site-header\]:empty \{[^}]*min-height: var\(--mv-header-h\)/);
 });
 
 test("profile pages keep a minimum content height while loading", () => {

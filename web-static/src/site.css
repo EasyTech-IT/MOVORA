@@ -30,11 +30,13 @@ body { background: var(--kit-paper); color: var(--kit-ink); font-family: "Montse
 /* SECTION 1 START: Startseite - gemeinsamer Header und Menü */
 /* Top bar with site search */
 [data-site-header] { display: contents; }
-/* Platz für den per JS eingefügten Header reservieren, damit der Inhalt nicht springt. */
-[data-site-header]:empty { display: block; min-height: 145px; }
-@media (min-width: 768px) and (max-width: 991.98px) { [data-site-header]:empty { min-height: 209px; } }
-@media (min-width: 1200px) and (max-width: 1399.98px) { [data-site-header]:empty { min-height: 147px; } }
-@media (min-width: 1400px) { [data-site-header]:empty { min-height: 211px; } }
+/* Platz für den per JS eingefügten Header reservieren, damit der Inhalt nicht springt.
+   Die Werte entsprechen der gerenderten Header-Höhe; e2e/header-reservation.pw.js prüft das je Breite. */
+:root { --mv-header-h: 145px; }
+@media (min-width: 768px) and (max-width: 991.98px) { :root { --mv-header-h: 209px; } }
+@media (min-width: 1200px) and (max-width: 1399.98px) { :root { --mv-header-h: 147px; } }
+@media (min-width: 1400px) { :root { --mv-header-h: 211px; } }
+[data-site-header]:empty { display: block; min-height: var(--mv-header-h); }
 .mv-topbar { position: relative; z-index: 1010; border-bottom: 1px solid var(--kit-line); background: var(--kit-white); }
 .mv-topbar-inner { display: flex; flex-wrap: wrap; min-height: 64px; align-items: center; gap: 20px; padding-block: 8px; }
 .mv-topbar-note { display: flex; align-items: center; gap: 8px; margin: 0 auto 0 0; color: var(--kit-muted); font-size: 0.8125rem; font-weight: 600; }
