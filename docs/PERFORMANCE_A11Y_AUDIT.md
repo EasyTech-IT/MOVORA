@@ -92,16 +92,16 @@ Gleiche Methode, gleiche Profile, 3 Läufe, Median. Gemessen nach dem Production
 | --- | --- | --- | --- | --- |
 | mobil | `/` | 4040 → 2956 ms | 0 → 0 | 1064,6 → 312,9 KB |
 | Desktop | `/` | 232 → 200 ms | 0,1307 → 0,0031 | 1064,7 → 267,9 KB |
-| mobil | `/anbieter/` | 2080 → 1724 ms | – → 0,0069 | – → 373,0 KB |
-| Desktop | `/anbieter/` | 192 → 200 ms | 0,1141 → 0,0029 | – → 351,1 KB |
-| mobil | `/linien/` | 2868 → 2060 ms | – → 0 | – → 396,6 KB |
-| Desktop | `/linien/` | 176 → 204 ms | 0,3099 → 0,154 | – → 357,3 KB |
-| mobil | `/fahrzeuge/` | 2000 → 1612 ms | – → 0 | – → 256,5 KB |
-| Desktop | `/fahrzeuge/` | 156 → 184 ms | 0,1141 → 0,003 | – → 230,9 KB |
-| mobil | Profil (`?slug=demo`) | 2624 → 2596 ms | 0,491 → 0 | – → 337,8 KB |
-| Desktop | Profil (`?slug=demo`) | 384 → 320 ms | 0,4423 → 0 | – → 298,3 KB |
-| mobil | `/impressum/` | 1236 → 1336 ms | – → 0 | – → 220,7 KB |
-| Desktop | `/impressum/` | 140 → 120 ms | 0,1141 → 0,002 | – → 220,5 KB |
+| mobil | `/anbieter/` | 2080 → 1724 ms | 0 → 0,0069 | 981,0 → 373,0 KB |
+| Desktop | `/anbieter/` | 192 → 200 ms | 0,1141 → 0,0029 | 980,8 → 351,1 KB |
+| mobil | `/linien/` | 2868 → 2060 ms | 0,0209 → 0 | 1022,6 → 396,6 KB |
+| Desktop | `/linien/` | 176 → 204 ms | 0,3099 → 0,154 (später 0,0011, siehe unten) | 1022,4 → 357,3 KB |
+| mobil | `/fahrzeuge/` | 2000 → 1612 ms | 0 → 0 | 866,3 → 256,5 KB |
+| Desktop | `/fahrzeuge/` | 156 → 184 ms | 0,1141 → 0,003 | 1001,9 → 230,9 KB |
+| mobil | Profil (`?slug=demo`) | 2624 → 2596 ms | 0,491 → 0 | 930,7 → 337,8 KB |
+| Desktop | Profil (`?slug=demo`) | 384 → 320 ms | 0,4423 → 0 | 930,7 → 298,3 KB |
+| mobil | `/impressum/` | 1236 → 1336 ms | 0 → 0 | 763,6 → 220,7 KB |
+| Desktop | `/impressum/` | 140 → 120 ms | 0,1141 → 0,002 | 763,5 → 220,5 KB |
 
 Lesehinweise: Die Desktop-LCP-Werte liegen bei 120 bis 320 ms im Rauschbereich der Messung. Die Abweichungen nach oben und unten sind keine belastbare Änderung. Bei `/` mobil streuen die Einzelwerte (5152/2084/2956 ms), der Median ist daher nur eine Orientierung. Bei `/impressum/` mobil streuen die Einzelwerte (1336/1668/1328 ms); der Unterschied zu vorher (1236 ms) liegt im Messrauschen und wird nicht als Änderung gewertet.
 
@@ -118,3 +118,25 @@ Lesehinweise: Die Desktop-LCP-Werte liegen bei 120 bis 320 ms im Rauschbereich d
 | M3 Anbieterverzeichnis in der Tab-Folge | offen | Inhaltsentscheidung |
 
 Offen aus der Nachmessung: `/linien/` Desktop hat weiter CLS 0,154 (vorher 0,3099). Die Ursache wurde nicht untersucht. Kontrast, Labels und Alt-Texte blieben auf allen zwölf Messungen ohne Verstoß.
+
+## Folgemessungen (Production, nach `0c0bb5d`)
+
+Gleiche Methode und Profile, 3 Läufe, Median.
+
+### `/linien/` Desktop: Ursache und Fix
+
+- Gemessen mit einem `layout-shift`-Observer: ein einzelner Shift von 0,193 bei ca. 3,2 s. Quellen: das Heldenbild (Oberkante 278 → 321 px), die Unternavigation und der Folgeabschnitt.
+- Ursache: Der Schriftwechsel auf Montserrat (variabel) bricht den Einleitungstext um (Absatzhöhe 58 → 87 px), weil die Ersatzschrift schmaler ist. Messung: Montserrat ist ca. 109 bis 113 % so breit wie Arial.
+- Fix: `@font-face "Montserrat Fallback"` mit `size-adjust: 112%` und Metrik-Overrides, als Fallback in `site.css` und `ui-kit.css`.
+- Ergebnis lokal: CLS 0,192 → 0,0032. Production, 3 Läufe: 0,0011 / 0,0032 / 0,0032, Median im Messskript 0,0011.
+
+### Header-Reservierung
+
+Die festen Werte je Breakpoint sind jetzt eine CSS-Variable `--mv-header-h`. Ein serverseitig gerenderter Header oder ein reines `aspect-ratio` hätte den Aufbau geändert (Header kommt per JS), das wäre eine Architekturänderung und keine Fix-Maßnahme. Neu: `e2e/header-reservation.pw.js` prüft bei 10 Breiten (390 bis 1700 px), dass die reservierte Höhe der gerenderten Header-Höhe entspricht (Toleranz 2 px). CLS vorher/nachher unverändert: `/` 0 / 0,0001, `/anbieter/` 0 / 0,0033, `/fahrzeuge/` 0 / 0,0023, `/impressum/` 0 / 0,0002 (mobil / Desktop).
+
+### LCP mobil auf `/`
+
+- Das LCP-Element ist das Heldenbild (`bahnhof-muenchen-1200.webp`, `fetchpriority="high"`, bereits im HTML).
+- Die Streuung entsteht durch die Zeit bis zur ersten Antwort: bei 8 Kaltläufen lag TTFB entweder bei ca. 1,1 s oder bei ca. 2,1 s (Verbindungsaufbau unter Drosselung), das Bild wird dann 1,2 s später gestartet. LCP: 2680 bis 2968 ms bei schnellem TTFB, 4048 bis 4428 ms bei langsamem. Median 2968 ms.
+- Getestet: AVIF-Variante (54 KB statt 107 KB). Das Bild kam ca. 400 ms früher an, der LCP blieb gleich (Median 2676 → 2700 ms), weil der erste Paint von JS und CSS (ca. 2,5 s) bestimmt wird. Keine Verbesserung belegt, deshalb nicht übernommen.
+- Offen: Der Engpass sind Script und Stylesheet im Hauptpfad (`app-*.js` 1,1 s Übertragung unter Drosselung). Das wäre Code-Splitting, nicht Teil dieser Fixes.
