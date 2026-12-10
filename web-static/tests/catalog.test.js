@@ -125,7 +125,7 @@ test("every sitemap URL has exactly one clean canonical and complete Open Graph 
     }
     assert.match(html, /<meta property="og:locale" content="de_DE" \/>/, url);
     assert.match(html, /<meta name="twitter:card" content="summary_large_image" \/>/, url);
-    assert.ok(html.includes(`<meta property="og:image" content="${SITE}/assets/og-default.png" />`), url);
+    assert.ok(html.includes(`<meta property="og:image" content="${SITE}/og-default.png" />`), url);
   }
 });
 

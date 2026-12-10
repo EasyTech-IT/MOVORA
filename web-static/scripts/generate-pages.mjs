@@ -313,7 +313,7 @@ function breadcrumbs(entry) {
 }
 
 const SITE_URL = "https://movora-lilac.vercel.app";
-const OG_IMAGE = `${SITE_URL}/assets/og-default.png`;
+const OG_IMAGE = `${SITE_URL}/og-default.png`;
 // Profile templates are one URL driven by ?slug=, so they point at their overview page.
 const CANONICAL_OVERRIDES = { "anbieter/profil/": "anbieter/", "linien/profil/": "linien/", "fahrzeuge/profil/": "fahrzeuge/" };
 
