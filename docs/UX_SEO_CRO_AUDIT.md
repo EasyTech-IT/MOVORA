@@ -38,9 +38,10 @@ Kein belastbarer Unterschied innerhalb der Streuung. Der Gewinn liegt in der Kli
 |---|---|---|
 | Tab-Stopps Startseite | 106 (45 Anbieterlinks vor „Für Unternehmen“) | 70 (6 Anbieterlinks) |
 | Kleine Tap-Ziele (< 44 px) Startseite mobil / Desktop | 38 / 37 | 5 / 4 |
-| Kleine Tap-Ziele `/anbieter/` mobil / Desktop | 36 / 35 | 29 / 28 |
+| Kleine Tap-Ziele `/anbieter/` mobil / Desktop | 36 / 35 (nach der ersten Runde 29 / 28) | 0 / 0 (Production, Crawler nach `cd38404`) |
 | Kleine Tap-Ziele `/bewertungen/schreiben/` mobil / Desktop | 29 / 30 | 1 / 2 |
 | Kleine Tap-Ziele übrige Seiten | 6–11 | 0 (Ausnahmen: `/beitragen/` 0/1, `/ueber-uns/kontakt/` 1/1, `/unternehmen/profil-beanspruchen/` 1/1) |
+| Position des Verzeichnisses `#anbieter` auf `/` (Production) mobil / Desktop | 3195 / 1814 px | 2364 / 1718 px (Kachelbereich 2004 → 1173 mobil, 929 → 833 Desktop; Merge `1772a0d`) |
 | Sitemap-URLs | 46 | 46 |
 | Canonical | korrekt | korrekt (Profilvorlagen zeigen auf die Übersicht) |
 | Titel unter 30 Zeichen (inkl. „ – MOVORA“) | 45 von 46 | 7 (Rechtsseiten, `/login/`, `/registrieren/`) |
@@ -66,16 +67,17 @@ Die LCP-Messung dient hier als Regressionsprüfung: keine Layout-Shifts, keine F
 7. Footer-Link „Admin-Vorschau“ für alle sichtbar. Entfernt.
 8. Passwortregel erst nach Fehler sichtbar. Hinweis „Mindestens 8 Zeichen.“ ergänzt.
 
-### Mittel (offen)
+### Mittel (offen, siehe auch umgesetzt unten)
 
-9. `/anbieter/` hat weiterhin 29 / 28 kleine Tap-Ziele mobil / Desktop (Beobachtung; vermutlich Elemente der Verzeichnisliste und Filter). Nächster Schritt: Detail mit `ux-table.mjs … small /anbieter/` auswerten und gezielt beheben.
+9. `/anbieter/`: kleine Tap-Ziele waren die Anbieterlinks (25 px hoch). Behoben mit `min-height: 44px` und E2E-Test (`cd38404`). Production: 0 / 0.
 10. Profilseiten mit `?slug=` teilen Description und Canonical der Vorlage (Beobachtung). Echte Einzel-URLs wären der Hebel, siehe Vorschläge.
 
 ### Niedrig (offen)
 
-11. Nach dem Absenden einer Bewertung nur ein Statustext, kein nächster Schritt.
-12. Registrierungsfehler generisch.
-13. Nach Registrierung mit E-Mail-Bestätigung geht `weiter` verloren (`emailRedirectTo` bleibt `account.html`).
+11. Bewertung absenden: jetzt Bestätigung mit „Anbieter ansehen“, „Weiteren Anbieter bewerten“ und „Mein Konto“ (umgesetzt, `b3ad100`, E2E-Test).
+12. Registrierungsfehler: konkrete Meldungen für vorhandenes Konto, schwaches Passwort, ungültige E-Mail, Ratenlimit (umgesetzt, `b7fc783`). Hinweis: Ist die E-Mail-Bestätigung aktiv, meldet Supabase ein bereits registriertes Konto aus Datenschutzgründen nicht; die Meldung „schon ein Konto“ erscheint dann nur ohne diesen Schutz. Ich habe den Schutz bewusst nicht umgangen.
+13. `weiter` bleibt nach der E-Mail-Bestätigung erhalten: Der Rückweg wird 24 Stunden im Browser gespeichert und nach der Bestätigung auf `account.html` einmalig eingelöst (umgesetzt, `b7fc783`). Bewusst nicht als Query-Parameter in `emailRedirectTo`, weil die Redirect-Allowlist in Supabase das ablehnen könnte (nicht geprüft).
+14. `/bewertungen/schreiben/`: je 3 native Radiofelder (22 × 22 px) bleiben unter 44 px (Beobachtung im Crawl). Nicht geprüft, ob die umgebende Label-Fläche die 44 px erreicht. Offen.
 
 ## Seiten- und Architekturprüfung (Beobachtung)
 
@@ -92,10 +94,10 @@ Impressum, Datenschutz, AGB, Cookies und Rechtliches sind im Footer auf jeder Se
 ## Offene Fragen an dich
 
 1. Kontaktadresse (E-Mail) für `/ueber-uns/kontakt/`: aktuell „wird vor Veröffentlichung ergänzt“.
-2. Wie sollen Unternehmen ihr Profil beanspruchen (Prozess, Prüfung, wohin gehen die Daten)? Formulare sind Vorschau ohne Versand.
-3. Preise oder Pakete für `/unternehmen/preise/`: nur du kannst sie nennen.
+2. Claim-Ablauf: Entscheidung liegt vor (Formular, E-Mail der Firmen-Domain, manuelle Prüfung). Offen bleibt: Wohin gehen die Anträge (neue Tabelle, E-Mail-Benachrichtigung an dich), Aufbewahrungsdauer, Text der Datenschutzerklärung dazu. Siehe Vorschlag unten.
+3. Preise: Entscheidung umgesetzt („Start kostenlos, Preise folgen“, keine Preise genannt, `06768be`). Die Paketnamen Basis, Business, Verbund und ihr Leistungsumfang stammen aus dem Entwurf; bitte bestätigen oder streichen.
 4. Rechtstextangaben (Anbieter, Anschrift, Verantwortliche).
-5. Gilt „ein Review pro Nutzer und Anbieter“? In den Migrationen nicht gefunden.
+5. Review-Regel: Entscheidung liegt vor. Migration ist vorbereitet, aber NICHT auf Production angewendet (Anleitung unten).
 6. Branch-Schutz auf `main` muss in den GitHub-Repo-Einstellungen aktiviert werden (PR nötig, Check „Lint, test, and build“).
 
 ## Größere Umbauten (nur Vorschlag)
@@ -106,7 +108,7 @@ Impressum, Datenschutz, AGB, Cookies und Rechtliches sind im Footer auf jeder Se
 | Anbietersuche direkt in der Header-Suche | mittel | kürzerer Weg für Bewerter |
 | Code-Splitting zur Senkung des mobilen LCP | mittel | schnellere Ladezeit auf langsamen Netzen |
 | Funktionierender Kontakt- und Claim-Weg (Backend, Moderation) | hoch | schließt die Unternehmens-Persona ab |
-| Nächste-Schritte-Seite nach der Bewertung („Zurück zum Anbieter“) | niedrig | mehr Folgeaktionen |
+| Claim-Ablauf mit Tabelle `profile_claims` (Nutzer, Unternehmen, Name, Funktion, Firmen-E-Mail, Status), RLS „nur eigene lesen und anlegen“, Formular mit Anbieterauswahl, Prüfung durch dich im Supabase-Dashboard oder einer kleinen Admin-Funktion, E-Mail-Benachrichtigung | mittel (Migration, Formular, Tests, Datenschutztext; 1–2 Tage) | Unternehmen-Persona kommt bis zum Antrag; braucht deine Freigabe der Tabelle und des Datenschutztextes |
 
 ## Umgesetzt (Merges auf `main`)
 
@@ -118,5 +120,30 @@ Impressum, Datenschutz, AGB, Cookies und Rechtliches sind im Footer auf jeder Se
 | `feature/header-search-fallback` | `04e4312` |
 | `feature/tap-targets` | `7d2d907` |
 | `feature/seo-titles-breadcrumbs` | `4f74e24` |
+| `feature/anbieter-tap-targets` | `cd38404` |
+| `feature/home-compact-tiles` | `1772a0d` |
+| `feature/review-unique-edit` (Migration vorbereitet, nicht angewendet; Bewertungsformular bearbeitet vorhandene Bewertung, Bestätigung mit nächsten Schritten) | `b3ad100` |
+| `feature/signup-errors` | `b7fc783` |
+| `feature/pricing-claim` (Preise-Seite) | `06768be` |
 
-Jeweils mit Tests (43 Unit-Tests, 68 E2E-Tests), grüner CI und Production-Nachprüfung.
+Jeweils mit Tests (aktuell 57 Unit-Tests, 76 E2E-Tests), grüner CI und Production-Nachprüfung.
+
+## Review-Regel: Migration freigeben
+
+Datei: `supabase/migrations/20261205000000_review_unique_and_edit.sql`. Sie ist auf Production **nicht** angewendet. Das Bewertungsformular funktioniert ohne sie weiter (es fällt auf „neu anlegen“ zurück); mit ihr bearbeitet es die vorhandene Bewertung.
+
+Inhalt: Unique `(user_id, company_id)`, UPDATE-Policy für eigene Bewertungen mit Status `pending` oder `published`, Trigger setzt eine geänderte Bewertung wieder auf `pending` (erneute Moderation), Funktion `my_review_for_company(uuid)` zum Lesen der eigenen Bewertung (nötig, weil `user_id` für die API-Rollen nicht lesbar ist). Abgelehnte und markierte Bewertungen bleiben für den Autor gesperrt.
+
+Freigabe:
+1. Vorab im Supabase-SQL-Editor (nur lesend, Ergebnis muss leer sein): `select user_id, company_id, count(*) from public.reviews group by user_id, company_id having count(*) > 1;`
+2. Migration anwenden (`supabase db push` oder Dateiinhalt im SQL-Editor). Sie bricht selbst ab, wenn Dubletten existieren, und löscht nichts.
+3. Rollback: siehe Kommentar am Dateianfang.
+
+Getestet gegen eine lokale PostgreSQL-Instanz (PGlite) mit den Review-Migrationen: `web-static/tests/review-migration.test.js` (Dublette abgelehnt, Bearbeiten setzt auf `pending`, Status nicht schreibbar, fremde und abgelehnte nicht bearbeitbar, `public_reviews` ohne `user_id`).
+
+## Echter Ablauf: Testumgebung
+
+- Geprüft: Im Repo (`.env.example`, `vercel.json`, `supabase/config.toml`) gibt es keine Staging-Supabase-Instanz. Die Vercel-Einstellungen habe ich nicht gelesen; Previews sind per Login geschützt.
+- Lokaler Supabase-Stack: Docker ist installiert, der Daemon läuft nicht, die Supabase-CLI fehlt. Nicht gestartet.
+- Stattdessen: Datenbankregeln gegen PGlite (PostgreSQL in WebAssembly, neue Dev-Abhängigkeit `@electric-sql/pglite` nur in `web-static`) und Frontend-Abläufe mit Playwright gegen gemockte Supabase-Endpunkte (Registrierung, Login, Bewertung, Bearbeiten, gesperrte Bewertung). Es wurden keine Daten in Production geschrieben.
+- Nicht abgedeckt: Moderation über die echte API und E-Mail-Versand der Bestätigung. Dafür wäre ein zweites Supabase-Projekt als Testinstanz nötig (Entscheidung bei dir).
