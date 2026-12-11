@@ -17,3 +17,11 @@ test("line pages do not claim missing geometry while profiles draw it", () => {
   assert.doesNotMatch(html("linien/karte/"), /Noch sind keine Linienverläufe importiert/);
   assert.match(html("linien/"), /href="\.\.\/anbieter\/"/);
 });
+
+test("review criteria claims match the four-criteria review form", () => {
+  const form = html("bewertungen/schreiben/");
+  assert.equal(new Set(form.match(/name="rating_\w+"/g)).size, 4);
+  for (const path of ["bewertungen/", "score/"]) assert.doesNotMatch(html(path), /[Ss]echs Kriterien|in sechs Kriterien/);
+  assert.match(html("bewertungen/"), /aktuell vier Kriterien/);
+  assert.doesNotMatch(html("favoriten/"), /auf das Herz/);
+});
