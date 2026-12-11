@@ -545,8 +545,8 @@ export const pages = [
     path: "bewertungen/",
     description: "Bewertungen bei MOVORA: Wie Fahrgasterfahrungen gesammelt, geprüft und eingeordnet werden.",
     sections: [
-      { type: "hero", badge: "Community", title: "Erfahrungen sichtbar machen", lead: "Fahrgäste sollen ihre Erfahrungen strukturiert teilen können. MOVORA trennt diese Erfahrungen klar von Betriebsdaten und prüft sie vor der Veröffentlichung.", image: img.review, bubbles: [{ icon: "star", title: "Sechs Kriterien", text: "Strukturiert bewerten" }, { icon: "shield", title: "Moderiert", text: "Vor Veröffentlichung geprüft" }], actions: [{ label: "Bewertung schreiben", href: "bewertungen/schreiben/" }, { label: "Bewertungsdetails", href: "bewertungen/details/" }] },
-      { type: "cards", eyebrow: "Kriterien", title: "Was du bewerten kannst", text: "Jede Bewertung umfasst sechs Kriterien. So wird sichtbar, was gut lief und was nicht.", items: communityCriteria.map(([title, text]) => ({ icon: "star", title, text })) },
+      { type: "hero", badge: "Community", title: "Erfahrungen sichtbar machen", lead: "Fahrgäste sollen ihre Erfahrungen strukturiert teilen können. MOVORA trennt diese Erfahrungen klar von Betriebsdaten und prüft sie vor der Veröffentlichung.", image: img.review, bubbles: [{ icon: "star", title: "Vier Kriterien", text: "Strukturiert bewerten" }, { icon: "shield", title: "Moderiert", text: "Vor Veröffentlichung geprüft" }], actions: [{ label: "Bewertung schreiben", href: "bewertungen/schreiben/" }, { label: "Bewertungsdetails", href: "bewertungen/details/" }] },
+      { type: "cards", eyebrow: "Kriterien", title: "Was du bewerten kannst", text: "Jede Bewertung umfasst aktuell vier Kriterien: Pünktlichkeit, Service, Sauberkeit und Preis-Leistung. Die folgende Liste zeigt das geplante, erweiterte Modell (Entwurf). So wird sichtbar, was gut lief und was nicht.", items: communityCriteria.map(([title, text]) => ({ icon: "star", title, text })) },
       { type: "split", tone: "mint", reverse: true, eyebrow: "Qualität", title: "Echte Erfahrungen, fair eingeordnet", text: "Wenige Bewertungen sind statistisch wenig aussagekräftig. Deshalb korrigiert MOVORA kleine Stichproben und zeigt unter einer Mindestanzahl keinen Score.", points: [["Mindestanzahl", "Unterhalb einer Schwelle erscheint kein Community Score."], ["Doppelte Bewertungen", "Mehrfachbewertungen derselben Fahrt werden erkannt."], ["Keine gekauften Bewertungen", "Unternehmen können Bewertungen weder kaufen noch löschen."]], image: img.regional, bubbles: [{ icon: "users", title: "Viele Stimmen", text: "Statt Einzelmeinung" }, { icon: "flag", title: "Melden", text: "Unpassende Inhalte" }] },
       { type: "states", title: "Aktueller Stand", text: "Bewertungen sind noch nicht freigeschaltet.", items: [["neutral", "Noch keine Bewertungen", "Noch nichts veröffentlicht", "Sobald Bewertungen freigeschaltet sind, erscheinen geprüfte Erfahrungen hier."]] },
       { type: "steps", eyebrow: "Ablauf", title: "Von der Fahrt zur veröffentlichten Bewertung", items: [
@@ -602,7 +602,7 @@ export const pages = [
     sections: [
       { type: "hero", badge: "Bewertungsprinzip", title: "Der MOVORA Score", lead: "Drei Werte, eine klare Regel: Erst die Daten, dann die Bewertung. Jeder Score nennt Quellen, Datenstand und Konfidenz.", image: img.team, bubbles: [{ icon: "chart", title: "Drei Scores", text: "Getrennt nachvollziehbar" }, { icon: "info", title: "Konfidenz", text: "Wie belastbar die Daten sind" }], actions: [{ label: "Methodik ansehen", href: "score/methodik/" }, { label: "Einzelkriterien", href: "score/kriterien/" }] },
       { type: "cards", eyebrow: "Aufbau", title: "Drei Perspektiven", items: [
-        { icon: "users", title: "Community Score", text: "Erfahrungen von Fahrgästen in sechs Kriterien, für kleine Stichproben statistisch korrigiert." },
+        { icon: "users", title: "Community Score", text: "Erfahrungen von Fahrgästen nach Kriterien, für kleine Stichproben statistisch korrigiert." },
         { icon: "clock", title: "Operational Score", text: "Betriebsdaten wie Pünktlichkeit und Ausfälle aus dokumentierten, offiziellen Quellen." },
         { icon: "target", title: "Overall Score", text: "Gewichtete Zusammenfassung, nur wenn beide Teilscores ausreichend belegt sind." },
       ] },
@@ -940,7 +940,7 @@ export const pages = [
     description: "Gemerkte Anbieter bei MOVORA.",
     sections: [
       { type: "hero", badge: "Favoriten", title: "Deine Favoriten", lead: "Merke dir Anbieter, um sie später schnell wiederzufinden. Favoriten sind noch nicht verfügbar.", actions: [{ label: "Anbieter entdecken", href: "anbieter/" }] },
-      { type: "states", title: "Deine Liste", items: [["neutral", "Leer", "Noch keine Favoriten", "Tippe in einem Anbieterprofil auf das Herz, um ihn hier zu sammeln."]] },
+      { type: "states", title: "Deine Liste", items: [["neutral", "Leer", "Noch keine Favoriten", "Sobald Favoriten starten, erscheinen deine gemerkten Anbieter hier."]] },
       { type: "cards", tone: "blue", title: "Anbieter finden", items: [
         { icon: "search", title: "Verzeichnis", text: "Nach Name oder Stadt suchen.", href: "anbieter/", linkLabel: "Zum Verzeichnis" },
         { icon: "trophy", title: "Top-Anbieter", text: "Bestenlisten je Kategorie.", href: "anbieter/top/", linkLabel: "Zu den Top-Anbietern" },
