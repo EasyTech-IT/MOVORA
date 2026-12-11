@@ -136,3 +136,30 @@ test("the review login gate returns the visitor to the review form", async ({ pa
   await expect(link).toBeVisible();
   await expect(link).toHaveAttribute("href", "/login.html?weiter=" + encodeURIComponent("/bewertungen/schreiben/?anbieter=abc-123"));
 });
+
+test("registration shows a specific message when the account already exists", async ({ page }) => {
+  await page.route("http://127.0.0.1:59999/auth/v1/signup**", (route) =>
+    route.fulfill({ status: 422, headers: { "access-control-allow-origin": "*" }, json: { code: 422, error_code: "user_already_exists", msg: "User already registered" } }),
+  );
+  await page.goto("/login.html");
+  await page.locator("#signup-email").fill(testEmail);
+  await page.locator("#signup-password").fill(testPassword);
+  await page.locator('[data-auth-form="signup"] button').click();
+
+  await expect(page.locator("[data-signup-status]")).toContainText("schon ein Konto");
+});
+
+test("the return path survives registration and email confirmation", async ({ page }) => {
+  await page.goto(`/login.html?weiter=${encodeURIComponent("/bewertungen/schreiben/?anbieter=abc")}`);
+  await page.locator("#signup-email").fill(testEmail);
+  await page.locator("#signup-password").fill(testPassword);
+  await page.locator('[data-auth-form="signup"] button').click();
+  await expect(page.locator("[data-signup-status]")).toContainText("Danach geht es dort weiter");
+
+  await page.evaluate((session) => localStorage.setItem("sb-127-auth-token", JSON.stringify(session)), {
+    access_token: "e30.eyJzdWIiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEifQ.signature",
+    token_type: "bearer", expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, refresh_token: "r", user: testUser,
+  });
+  await page.goto("/account.html");
+  await expect(page).toHaveURL(/\/bewertungen\/schreiben\/\?anbieter=abc$/);
+});

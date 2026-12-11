@@ -1,5 +1,6 @@
 import "./app.js";
 import { getSupabase, supabaseIssueMessage } from "./supabase.js";
+import { takeReturnPath } from "./return-path.js";
 
 const status = document.querySelector("[data-account-status]");
 const email = document.querySelector("[data-account-email]");
@@ -30,6 +31,8 @@ if (!client) {
       } else {
         email.textContent = data.user.email || "Keine E-Mail-Adresse verfügbar";
         status.textContent = "Du bist angemeldet.";
+        const next = takeReturnPath();
+        if (next) window.location.replace(next);
       }
     } catch (error) {
       console.error("MOVORA account identity verification could not be completed", error);
