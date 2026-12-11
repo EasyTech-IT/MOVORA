@@ -1,5 +1,6 @@
 import "./app.js";
 import { getSupabase, supabaseIssueMessage } from "./supabase.js";
+import { safeReturnPath } from "./return-path.js";
 
 // SECTION 3 START: Login - Anmeldung und Registrierung
 const { client, issue } = getSupabase();
@@ -38,7 +39,8 @@ if (!client) {
         );
         return;
       }
-      window.location.assign(new URLSearchParams(window.location.search).get("ziel") === "unternehmen" ? "./unternehmen/dashboard/" : "./account.html");
+      const params = new URLSearchParams(window.location.search);
+      window.location.assign(safeReturnPath(params.get("weiter")) ?? (params.get("ziel") === "unternehmen" ? "./unternehmen/dashboard/" : "./account.html"));
     } catch (error) {
       console.error("MOVORA sign-in could not be completed", error);
       setStatus("[data-login-status]", "Die Anmeldung ist gerade nicht erreichbar. Bitte versuche es erneut.");
@@ -62,7 +64,7 @@ if (!client) {
       setStatus(
         "[data-signup-status]",
         data.session
-          ? "Dein Konto wurde erstellt."
+          ? "Dein Konto wurde erstellt. Du bist angemeldet."
           : "Bitte bestätige deine E-Mail-Adresse über den zugesandten Link.",
       );
     } catch (error) {

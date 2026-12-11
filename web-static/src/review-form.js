@@ -1,10 +1,12 @@
 import "./app.js";
 import { getSupabase, supabaseIssueMessage } from "./supabase.js";
+import { pointGateToLogin } from "./return-path.js";
 
 // SECTION 5 START: Bewertung schreiben - Formular
 const form = document.querySelector("[data-review-form]");
 const status = document.querySelector("[data-review-status]");
 const gate = document.querySelector("[data-review-gate]");
+pointGateToLogin(gate);
 const submit = form?.querySelector('button[type="submit"]');
 
 function setStatus(message) {

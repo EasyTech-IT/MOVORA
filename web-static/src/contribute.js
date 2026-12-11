@@ -1,10 +1,12 @@
 import "./app.js";
 import { getSupabase, supabaseIssueMessage } from "./supabase.js";
+import { pointGateToLogin } from "./return-path.js";
 
 // SECTION 5 START: Beitragen - Formular und Verlauf
 const form = document.querySelector("[data-contribution-form]");
 const status = document.querySelector("[data-contribution-status]");
 const gate = document.querySelector("[data-contribution-gate]");
+pointGateToLogin(gate);
 const history = document.querySelector("[data-contribution-history]");
 const submit = form?.querySelector('button[type="submit"]');
 
