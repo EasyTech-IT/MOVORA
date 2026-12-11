@@ -417,3 +417,10 @@ body[data-entity] #main > .container { min-height: 70vh; }
 @media (prefers-reduced-motion: reduce) { .mv-scorebar-fill, .mv-ring-arc { animation: none; } .mv-filter { transition: none; } }
 .mv-score-card .mv-facts { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
 .mv-score-card .mv-facts dd { font-size: 1rem; hyphens: auto; }
+
+/* Tap-Ziele: mindestens 44 x 44 px (WCAG 2.5.5 / Apple HIG) */
+.text-link { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.mv-footer-columns a, .mv-footer-bottom a { min-width: 44px; }
+.provider-card { position: relative; }
+.provider-name a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.provider-card:has(.provider-name a:focus-visible) { outline: 3px solid var(--kit-action); outline-offset: 2px; }
