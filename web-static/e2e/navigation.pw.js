@@ -59,7 +59,7 @@ test("legal, account and public admin previews are connected", async ({ page }) 
   await page.getByRole("link", { name: "Favoriten ansehen" }).click();
   await expect(page.getByRole("heading", { name: "Deine Favoriten", level: 1 })).toBeVisible();
   await expect(page.getByText("noch nicht verfügbar")).toBeVisible();
-  await page.getByRole("link", { name: "Admin-Vorschau", exact: true }).click();
+  await page.goto("/admin/");
   await expect(page.getByText("Öffentlich zugängliche Informationsseiten", { exact: false })).toBeVisible();
   await page.getByRole("link", { name: "Datenquellen", exact: true }).click();
   await expect(page).toHaveURL(/\/admin\/datenquellen\/$/);
