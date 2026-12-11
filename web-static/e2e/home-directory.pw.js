@@ -32,3 +32,15 @@ test("provider overview lists everything and accepts a search from the URL", asy
   await expect(page.locator("#provider-query")).toHaveValue("Anbieter 3");
   await expect(page.locator("[data-provider-list] .provider-card")).toHaveCount(1);
 });
+
+test("hero button lands on the directory and tiles stay compact on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: "Anbieter entdecken" })).toHaveAttribute("href", "#anbieter");
+  const { directoryTop, tileColumns } = await page.evaluate(() => ({
+    directoryTop: Math.round(document.getElementById("anbieter").getBoundingClientRect().top + scrollY),
+    tileColumns: new Set([...document.querySelectorAll(".tile-grid .provider-card")].map((card) => Math.round(card.getBoundingClientRect().left))).size,
+  }));
+  expect(tileColumns).toBe(2);
+  expect(directoryTop).toBeLessThan(2600);
+});
