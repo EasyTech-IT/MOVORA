@@ -1,6 +1,7 @@
 import "./app.js";
 import { getSupabase, supabaseIssueMessage } from "./supabase.js";
-import { safeReturnPath } from "./return-path.js";
+import { safeReturnPath, rememberReturnPath } from "./return-path.js";
+import { signupErrorMessage } from "./auth-messages.js";
 
 // SECTION 3 START: Login - Anmeldung und Registrierung
 const { client, issue } = getSupabase();
@@ -40,6 +41,7 @@ if (!client) {
         return;
       }
       const params = new URLSearchParams(window.location.search);
+      rememberReturnPath(null);
       window.location.assign(safeReturnPath(params.get("weiter")) ?? (params.get("ziel") === "unternehmen" ? "./unternehmen/dashboard/" : "./account.html"));
     } catch (error) {
       console.error("MOVORA sign-in could not be completed", error);
@@ -58,14 +60,20 @@ if (!client) {
       });
       if (error) {
         console.error("MOVORA sign-up failed", { code: error.code });
-        setStatus("[data-signup-status]", "Das Konto konnte nicht erstellt werden. Prüfe deine Eingaben und versuche es erneut.");
+        setStatus("[data-signup-status]", signupErrorMessage(error));
         return;
       }
+      const back = safeReturnPath(new URLSearchParams(window.location.search).get("weiter"));
+      if (data.session && back) {
+        window.location.assign(back);
+        return;
+      }
+      rememberReturnPath(back);
       setStatus(
         "[data-signup-status]",
         data.session
           ? "Dein Konto wurde erstellt. Du bist angemeldet."
-          : "Bitte bestätige deine E-Mail-Adresse über den zugesandten Link.",
+          : `Bitte bestätige deine E-Mail-Adresse über den zugesandten Link.${back ? " Danach geht es dort weiter, wo du gestartet bist." : ""}`,
       );
     } catch (error) {
       console.error("MOVORA sign-up could not be completed", error);
