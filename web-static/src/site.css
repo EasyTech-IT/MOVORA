@@ -421,6 +421,7 @@ body[data-entity] #main > .container { min-height: 70vh; }
 /* Tap-Ziele: mindestens 44 x 44 px (WCAG 2.5.5 / Apple HIG) */
 .text-link { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 .mv-footer-columns a, .mv-footer-bottom a { min-width: 44px; }
+.provider-name a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 .provider-card { position: relative; }
 .provider-name a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .provider-card:has(.provider-name a:focus-visible) { outline: 3px solid var(--kit-action); outline-offset: 2px; }

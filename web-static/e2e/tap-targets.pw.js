@@ -38,4 +38,17 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1350, height: 940 
     );
     expect(cardsHitTheLink).toEqual(["link", "link", "link"]);
   });
+
+  test(`provider directory page has no target under 44 px at ${viewport.width} px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto("/anbieter/");
+    await expect(page.locator("[data-provider-list] .provider-card")).toHaveCount(3);
+    const small = await page.evaluate(() =>
+      [...document.querySelectorAll("main a, main button, main input:not([type=hidden]), main select")]
+        .map((element) => ({ name: (element.textContent || element.name || element.type).trim(), box: element.getBoundingClientRect(), inline: element.closest("p, li:not(.provider-card), dd") && element.tagName === "A" && element.classList.length === 0 }))
+        .filter(({ box, inline }) => !inline && box.width > 0 && (box.height < 44 || box.width < 44))
+        .map(({ name, box }) => `${name} ${Math.round(box.width)}x${Math.round(box.height)}`),
+    );
+    expect(small).toEqual([]);
+  });
 }
