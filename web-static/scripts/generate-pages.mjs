@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { icon } from "../src/icons.js";
 import { groupLabels, sitePages } from "../src/site-map.js";
 import { pages } from "./page-content.mjs";
+import { SEO_COPY, NOINDEX_TITLES } from "./seo-copy.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -324,10 +325,23 @@ const OG_IMAGE = `${SITE_URL}/og-default.png`;
 // Profile templates are one URL driven by ?slug=, so they point at their overview page.
 const CANONICAL_OVERRIDES = { "anbieter/profil/": "anbieter/", "linien/profil/": "linien/", "fahrzeuge/profil/": "fahrzeuge/" };
 
+function breadcrumbJsonLd(entry, url) {
+  const items = [["Startseite", `${SITE_URL}/`]];
+  const groupRoot = sitePages.find((candidate) => candidate.group === entry.group);
+  if (groupRoot && groupRoot.path !== entry.path) items.push([shortTitle(groupRoot.title), `${SITE_URL}/${groupRoot.path}`]);
+  items.push([shortTitle(entry.title), url]);
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map(([name, item], index) => ({ "@type": "ListItem", position: index + 1, name, item })),
+  };
+  return `    <script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>\n`;
+}
+
 function seoHead(page, entry, title) {
   if (page.noindex) return "";
   const url = `${SITE_URL}/${CANONICAL_OVERRIDES[entry.path] ?? entry.path}`;
-  return `    <link rel="canonical" href="${url}" />
+  return `${breadcrumbJsonLd(entry, url)}    <link rel="canonical" href="${url}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="MOVORA" />
     <meta property="og:locale" content="de_DE" />
@@ -339,8 +353,10 @@ function seoHead(page, entry, title) {
 `;
 }
 
-export function renderPage(page) {
+export function renderPage(basePage) {
   headingIndex = 0;
+  const seo = SEO_COPY[basePage.path];
+  const page = { ...basePage, description: seo?.[1] ?? basePage.description, documentTitle: seo?.[0] ?? NOINDEX_TITLES[basePage.path] ?? basePage.documentTitle };
   const entry = sitePages.find((candidate) => candidate.path === page.path);
   if (!entry) throw new Error(`Page ${page.path} is missing from src/site-map.js`);
   const depth = page.path.split("/").filter(Boolean).length;

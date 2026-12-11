@@ -153,6 +153,34 @@ test("legal page descriptions are 120 to 160 characters", () => {
   }
 });
 
+test("indexable generated pages have unique titles, 120-160 char descriptions and valid breadcrumbs", async () => {
+  const sitemap = await readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8");
+  const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].slice(SITE.length + 1)).filter(Boolean);
+  const titles = new Map();
+  for (const path of paths) {
+    const html = await readFile(new URL(`../${path}index.html`, import.meta.url), "utf8");
+    const title = html.match(/<title>([^<]+)<\/title>/)[1];
+    assert.ok(!titles.has(title), `${path} duplicates the title of ${titles.get(title)}`);
+    titles.set(title, path);
+    if (!["impressum/", "datenschutz/", "agb/", "cookies/", "rechtliches/"].includes(path)) {
+      const description = html.match(/<meta name="description" content="([^"]+)"/)[1];
+      assert.ok(description.length >= 120 && description.length <= 160, `${path}: ${description.length}`);
+    }
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)];
+    assert.equal(blocks.length, 1, path);
+    const data = JSON.parse(blocks[0][1]);
+    assert.equal(data["@type"], "BreadcrumbList");
+    assert.equal(data.itemListElement.at(-1).item, `${SITE}/${PROFILE_CANONICALS[path] ?? path}`, path);
+    assert.ok(data.itemListElement.every((item) => item.item.startsWith(SITE) && !/[?#]/.test(item.item)), path);
+  }
+});
+
+test("login and sign-in pages have different titles", async () => {
+  const login = await readFile(new URL("../login/index.html", import.meta.url), "utf8");
+  const signin = await readFile(new URL("../anmelden/index.html", import.meta.url), "utf8");
+  assert.notEqual(login.match(/<title>([^<]+)<\/title>/)[1], signin.match(/<title>([^<]+)<\/title>/)[1]);
+});
+
 test("hand-written auth pages are noindex and robots.txt does not block noindex pages", async () => {
   for (const file of ["../login.html", "../account.html", "../reset-password.html", "../login/index.html"]) {
     const html = await readFile(new URL(file, import.meta.url), "utf8");
