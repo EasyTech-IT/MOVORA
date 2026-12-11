@@ -425,3 +425,13 @@ body[data-entity] #main > .container { min-height: 70vh; }
 .provider-card { position: relative; }
 .provider-name a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .provider-card:has(.provider-name a:focus-visible) { outline: 3px solid var(--kit-action); outline-offset: 2px; }
+
+/* Startseiten-Kacheln: auf dem Smartphone zweispaltig und kompakter */
+@media (max-width: 767px) {
+  .tile-grid .provider-card { padding: 12px; }
+  .tile-grid .icon-placeholder { margin-bottom: 10px; }
+  .tile-grid h3 { font-size: 1.05rem; overflow-wrap: anywhere; hyphens: auto; }
+  .tile-grid p { font-size: 0.9rem; }
+}
+
+.tile-section { padding-block: clamp(40px, 6vw, 64px); }
