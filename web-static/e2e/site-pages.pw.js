@@ -46,6 +46,7 @@ test("top bar search finds nested pages and supports keyboard", async ({ page })
   await expect(page.locator("[data-site-search-panel]")).toBeHidden();
   await input.fill("gibt es nicht");
   await expect(page.locator("[data-site-search-status]")).toContainText("Keine passende Seite");
+  await expect(results.locator("[data-provider-search]")).toHaveAttribute("href", "./anbieter/?q=gibt%20es%20nicht");
   await input.fill("methodik");
   await input.press("Enter");
   await expect(results.getByRole("link", { name: /Methodik/ }).first()).toBeFocused();

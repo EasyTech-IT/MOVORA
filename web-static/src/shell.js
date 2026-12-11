@@ -79,9 +79,20 @@ function setupSiteSearch(header, root) {
       item.append(link);
       list.append(item);
     }
+    const providerItem = document.createElement("li");
+    const providerLink = document.createElement("a");
+    providerLink.href = `${root}/anbieter/?q=${encodeURIComponent(input.value.trim())}`;
+    providerLink.dataset.providerSearch = "";
+    const providerTitle = document.createElement("span");
+    providerTitle.textContent = `Im Anbieterverzeichnis nach \u201E${input.value.trim()}\u201C suchen`;
+    const providerGroup = document.createElement("small");
+    providerGroup.textContent = "Anbieter";
+    providerLink.append(providerTitle, providerGroup);
+    providerItem.append(providerLink);
+    list.append(providerItem);
     status.textContent = results.length
       ? `${results.length} ${results.length === 1 ? "Seite gefunden" : "Seiten gefunden"}.`
-      : "Keine passende Seite gefunden. Versuche einen anderen Begriff.";
+      : "Keine passende Seite gefunden. Du kannst im Anbieterverzeichnis suchen.";
     panel.hidden = false;
     input.setAttribute("aria-expanded", "true");
     return results;
