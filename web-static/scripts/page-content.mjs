@@ -708,7 +708,7 @@ export const pages = [
       { type: "split", tone: "blue", eyebrow: "Grundsatz", title: "Unabhängigkeit ist nicht verhandelbar", text: "Bezahlte Leistungen verbessern weder Scores noch Platzierungen. Unternehmen können Bewertungen nicht löschen, nur beantworten oder eine Prüfung anregen.", points: ["Gleiche Methodik für alle", "Keine bezahlten Platzierungen", "Transparente Prüfung gemeldeter Inhalte"], image: img.regional, bubbles: [{ icon: "scale", title: "Fair", text: "Gleiche Regeln" }, { icon: "shield", title: "Geprüft", text: "Statt gelöscht" }] },
       { type: "steps", title: "In drei Schritten zum eigenen Profil", items: [["Beanspruchen", "Unternehmen finden und Anspruch anmelden."], ["Verifizieren", "Berechtigung mit Nachweisen belegen."], ["Ergänzen", "Angaben pflegen und auf Bewertungen antworten."]] },
       { type: "faq", title: "Häufige Fragen von Unternehmen", items: [
-        ["Kostet ein Profil etwas?", "Die Preise werden noch festgelegt. Bewertungen und Scores bleiben unabhängig von bezahlten Leistungen."],
+        ["Kostet ein Profil etwas?", "Der Start ist kostenlos, Preise folgen. Bewertungen und Scores bleiben unabhängig von bezahlten Leistungen."],
         ["Können wir eigene Betriebsdaten liefern?", "Ja, das ist geplant. Gelieferte Daten werden als Quelle dokumentiert und geprüft."],
         ["Wie melden wir eine unzulässige Bewertung?", "Über das Business Dashboard. Die Bewertung wird dann erneut geprüft."],
       ] },
@@ -736,18 +736,18 @@ export const pages = [
   },
   {
     path: "unternehmen/preise/",
-    description: "Preise für Unternehmen bei MOVORA. Die Preise werden noch festgelegt.",
+    description: "Preise für Unternehmen bei MOVORA: Der Start ist kostenlos, Preise folgen.",
     sections: [
-      { type: "hero", badge: "Preise", title: "Pakete für Unternehmen", lead: "Die Pakete beschreiben den geplanten Leistungsumfang. Preise werden noch festgelegt. Kein Paket beeinflusst Scores oder Platzierungen.", note: "Alle Angaben sind ein Entwurf." },
+      { type: "hero", badge: "Preise", title: "Pakete für Unternehmen", lead: "Der Start ist kostenlos, Preise folgen. Die Pakete beschreiben den geplanten Leistungsumfang. Kein Paket beeinflusst Scores oder Platzierungen.", note: "Alle Angaben sind ein Entwurf." },
       { type: "pricing", title: "Geplante Pakete", plans: [
-        { name: "Basis", price: "Preis in Vorbereitung", priceNote: "Für jedes Unternehmen", text: "Das verifizierte Grundprofil.", features: ["Profil beanspruchen", "Stammdaten pflegen", "Auf Bewertungen antworten"], cta: { label: "Profil beanspruchen", href: "unternehmen/profil-beanspruchen/" } },
-        { name: "Business", badge: "Empfohlen", featured: true, price: "Preis in Vorbereitung", priceNote: "Für aktive Unternehmen", text: "Mehr Einblick in Rückmeldungen.", features: ["Alles aus Basis", "Business Dashboard", "Auswertungen nach Kriterien", "Eigene Daten als Quelle liefern"], cta: { label: "Interesse melden", href: "ueber-uns/kontakt/" } },
-        { name: "Verbund", price: "Preis in Vorbereitung", priceNote: "Für Verbünde und Gruppen", text: "Mehrere Profile gemeinsam verwalten.", features: ["Alles aus Business", "Mehrere Profile", "Rollen und Zugänge"], cta: { label: "Kontakt aufnehmen", href: "ueber-uns/kontakt/" } },
+        { name: "Basis", price: "Start kostenlos", priceNote: "Preise folgen", text: "Das verifizierte Grundprofil für jedes Unternehmen.", features: ["Profil beanspruchen", "Stammdaten pflegen", "Auf Bewertungen antworten"], cta: { label: "Profil beanspruchen", href: "unternehmen/profil-beanspruchen/" } },
+        { name: "Business", badge: "Empfohlen", featured: true, price: "Start kostenlos", priceNote: "Preise folgen", text: "Mehr Einblick in Rückmeldungen für aktive Unternehmen.", features: ["Alles aus Basis", "Business Dashboard", "Auswertungen nach Kriterien", "Eigene Daten als Quelle liefern"], cta: { label: "Interesse melden", href: "ueber-uns/kontakt/" } },
+        { name: "Verbund", price: "Start kostenlos", priceNote: "Preise folgen", text: "Mehrere Profile für Verbünde und Gruppen gemeinsam verwalten.", features: ["Alles aus Business", "Mehrere Profile", "Rollen und Zugänge"], cta: { label: "Kontakt aufnehmen", href: "ueber-uns/kontakt/" } },
       ] },
       { type: "lockedPreview", title: "Vorschau der Business-Analysen", items: ["Alle Beschwerdethemen", "Verlauf je Kriterium", "Vergleich mit Wettbewerbern", "Antwortquote auf Bewertungen"], cta: "So könnten vertiefte Analysen aussehen. Die Balken sind Platzhalter, keine Daten.", label: "Interesse melden", href: "ueber-uns/kontakt/" },
       { type: "notice", icon: "lock", title: "Scores sind nicht käuflich", text: "Bezahlte Pakete enthalten keine besseren Bewertungen, keine bevorzugten Platzierungen und keine Löschung von Bewertungen." },
       { type: "table", tone: "blue", title: "Leistungen im Vergleich", caption: "Geplanter Leistungsumfang", head: ["Leistung", "Basis", "Business", "Verbund"], rows: [["Verifiziertes Profil", "Ja", "Ja", "Ja"], ["Antworten auf Bewertungen", "Ja", "Ja", "Ja"], ["Business Dashboard", "—", "Ja", "Ja"], ["Mehrere Profile", "—", "—", "Ja"], ["Einfluss auf Scores", "Nein", "Nein", "Nein"]] },
-      { type: "faq", title: "Häufige Fragen zu Preisen", items: [["Wann stehen die Preise fest?", "Vor dem Start der Unternehmensfunktionen. Bis dahin entstehen keine Kosten."], ["Gibt es eine Abrechnung über diese Seite?", "Nein. Diese Seite enthält keine Zahlungsfunktion."]] },
+      { type: "faq", title: "Häufige Fragen zu Preisen", items: [["Wann stehen die Preise fest?", "Das steht noch nicht fest. Der Start ist kostenlos."], ["Gibt es eine Abrechnung über diese Seite?", "Nein. Diese Seite enthält keine Zahlungsfunktion."]] },
     ],
   },
   {
