@@ -184,6 +184,7 @@ const renderers = {
         <div data-contribution-history><p class="mv-connection-note">Nach der Anmeldung siehst du hier den Status deiner Beiträge.</p></div>`,
   reviewForm: () => `<p class="mv-notice mv-notice--sand mv-notice--block" data-review-gate hidden>Bitte <a href="~/login.html">melde dich an</a>, um eine Bewertung zu schreiben. So schützen wir MOVORA vor Missbrauch.</p>
         <form class="mv-form" data-review-form>
+          <p class="mv-notice mv-notice--sand mv-notice--block" data-review-existing role="status" hidden></p>
           <div class="mv-form-grid">
             <div class="mv-field--wide"><label class="form-label" for="bewertung-anbieter">Anbieter</label><select class="form-select" id="bewertung-anbieter" name="company_id" required><option value="">Anbieter werden geladen …</option></select></div>
             <div><label class="form-label" for="bewertung-datum">Datum der Fahrt</label><input class="form-control" id="bewertung-datum" name="travel_date" type="date" required /></div>
@@ -196,7 +197,8 @@ const renderers = {
           </div>
           <div class="mv-actions"><button class="btn btn-primary" type="submit" disabled>Bewertung prüfen lassen</button></div>
           <p class="mv-form-status" data-review-status role="status" aria-live="polite"></p>
-        </form>`,
+        </form>
+        <div class="mv-notice mv-notice--sand mv-notice--block" data-review-done tabindex="-1" hidden></div>`,
   adminQueue: (s) => `<div data-admin-queue="${s.queue}">
           <p class="mv-form-status" data-admin-status role="status" aria-live="polite">Berechtigung wird geprüft …</p>
           <ul class="mv-provider-list" data-admin-list></ul>
