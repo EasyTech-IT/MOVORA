@@ -129,3 +129,10 @@ test("password reset uses a neutral confirmation", async ({ page }) => {
     "Wenn ein Konto zu dieser Adresse gehört, erhältst du eine E-Mail mit den nächsten Schritten.",
   );
 });
+
+test("the review login gate returns the visitor to the review form", async ({ page }) => {
+  await page.goto("/bewertungen/schreiben/?anbieter=abc-123");
+  const link = page.locator("[data-review-gate] a");
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute("href", "/login.html?weiter=" + encodeURIComponent("/bewertungen/schreiben/?anbieter=abc-123"));
+});
