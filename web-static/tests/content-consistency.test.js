@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { pages } from "../scripts/page-content.mjs";
+import { readFile } from "node:fs/promises";
 import { renderPage } from "../scripts/generate-pages.mjs";
 
 const html = (path) => renderPage(pages.find((page) => page.path === path));
@@ -24,4 +25,19 @@ test("review criteria claims match the four-criteria review form", () => {
   for (const path of ["bewertungen/", "score/"]) assert.doesNotMatch(html(path), /[Ss]echs Kriterien|in sechs Kriterien/);
   assert.match(html("bewertungen/"), /aktuell vier Kriterien/);
   assert.doesNotMatch(html("favoriten/"), /auf das Herz/);
+});
+
+test("home page links to every main area and previews the provider directory", async () => {
+  const home = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  for (const target of ["./mobilitaet/", "./anbieter/", "./linien/", "./fahrzeuge/", "./bewertungen/", "./unternehmen/"]) {
+    assert.ok(home.includes(`class="text-link" href="${target}"`), target);
+  }
+  assert.match(home, /data-provider-list data-preview-limit="6"/);
+  assert.match(home, /href="\.\/anbieter\/">Alle Anbieter ansehen/);
+  assert.doesNotMatch(home, /Supabase/);
+});
+
+test("public footer does not link to the admin preview", async () => {
+  const footer = await readFile(new URL("../src/footer.js", import.meta.url), "utf8");
+  assert.doesNotMatch(footer, /admin\//);
 });

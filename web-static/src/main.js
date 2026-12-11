@@ -113,7 +113,10 @@ function renderProviders() {
   setCatalogStatus(
     `${results.length} ${results.length === 1 ? "veröffentlichter Eintrag" : "veröffentlichte Einträge"} im MOVORA-Verzeichnis.`,
   );
-  for (const provider of results) list.append(renderProvider(provider));
+  const limit = Number(list.dataset.previewLimit) || 0;
+  const preview = limit && !query && results.length > limit;
+  if (preview) setCatalogStatus(`${limit} von ${results.length} Eintr\u00E4gen. Suche nach Namen oder \u00F6ffne das ganze Verzeichnis.`);
+  for (const provider of preview ? results.slice(0, limit) : results) list.append(renderProvider(provider));
 }
 
 async function loadProviders() {
@@ -165,6 +168,8 @@ searchForm?.addEventListener("submit", (event) => {
   event.preventDefault();
   renderProviders();
 });
+const presetQuery = new URLSearchParams(window.location.search).get("q");
+if (presetQuery && searchInput) searchInput.value = presetQuery.slice(0, 100);
 searchInput?.addEventListener("input", renderProviders);
 void loadProviders();
 // SECTION 4 END: Startseite - Anbieterverzeichnis

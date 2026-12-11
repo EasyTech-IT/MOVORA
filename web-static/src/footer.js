@@ -5,7 +5,7 @@ const columns = [
   ["Mobilität", [["mobilitaet/", "Alle Mobilitätsarten"], ["mobilitaet/bahn/", "Bahn"], ["mobilitaet/fernverkehr/", "Fernverkehr"], ["mobilitaet/regionalverkehr/", "Regionalverkehr"], ["mobilitaet/bus/", "Bus"], ["mobilitaet/fernbus/", "Fernbus"], ["mobilitaet/regionalbus/", "Regionalbus"], ["mobilitaet/taxi/", "Taxi"], ["linien/", "Linien & Strecken"], ["fahrzeuge/", "Fahrzeuge"], ["verbindungen/", "Verbindung suchen"]]],
   ["Anbieter & Bewertungen", [["anbieter/", "Alle Anbieter"], ["anbieter/top/", "Top-Anbieter"], ["anbieter/vergleichen/", "Anbieter vergleichen"], ["bewertungen/", "Bewertungen"], ["bewertungen/schreiben/", "Bewertung schreiben"]]],
   ["MOVORA", [["score/", "MOVORA Score"], ["score/methodik/", "Methodik"], ["score/datenquellen/", "Herkunft der Daten"], ["unternehmen/", "Für Unternehmen"], ["unternehmen/preise/", "Preise"], ["ueber-uns/", "Über MOVORA"], ["ueber-uns/faq/", "FAQ"], ["ueber-uns/kontakt/", "Kontakt"], ["beitragen/", "Eintrag vorschlagen"]]],
-  ["Konto & Recht", [["anmelden/", "Anmelden"], ["registrieren/", "Registrieren"], ["rechtliches/", "Rechtliches"], ["impressum/", "Impressum"], ["datenschutz/", "Datenschutz"], ["agb/", "AGB"], ["cookies/", "Cookies"], ["admin/", "Admin-Vorschau"]]],
+  ["Konto & Recht", [["anmelden/", "Anmelden"], ["registrieren/", "Registrieren"], ["rechtliches/", "Rechtliches"], ["impressum/", "Impressum"], ["datenschutz/", "Datenschutz"], ["agb/", "AGB"], ["cookies/", "Cookies"]]],
 ];
 
 export const footerMarkup = (root) => `
